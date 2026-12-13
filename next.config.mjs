@@ -1,7 +1,18 @@
 import { WIDTHS } from "./lib/image-loader.mjs";
+import { HOME_LINK_HEADER } from "./lib/link-header.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Locale home pages advertise the agent resources (RFC 8288). Set here, not
+  // in proxy.ts, because Next replaces a proxy Link header with its own preloads.
+  async headers() {
+    return [
+      {
+        source: "/:locale(en|si|ta|ar)",
+        headers: [{ key: "Link", value: HOME_LINK_HEADER }],
+      },
+    ];
+  },
   // Cache Components - enables PPR (Partial Pre-Rendering)
   // Data is dynamic by default, use "use cache" directive to opt-in
   cacheComponents: true,

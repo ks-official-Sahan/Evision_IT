@@ -10,6 +10,7 @@ import "@/app/globals.css";
 import { ClientEffects } from "@/components/layout/client-effects";
 import { Suspense } from "react";
 import LightRays from "@/components/layout/LightRays";
+import { WebMcp } from "@/components/web-mcp";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({
@@ -83,6 +84,7 @@ export default function RootLayout({
           <div className="relative z-0">{children}</div>
 
           <Analytics />
+          <WebMcp />
           <GoogleTagManager />
           <Suspense fallback={null}>
             <ClientEffects />

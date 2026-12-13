@@ -26,9 +26,9 @@ export const siteConfig = {
     "Sri Lanka's leading IT company delivering high-performance websites, mobile apps, e-commerce solutions, and digital marketing with enterprise-grade security.",
 
   /* Domain & URLs */
-  url: "https://evision-it.com",
+  url: "https://www.evision-it.com",
   domain: "evision-it.com",
-  ogImage: "https://evision-it.com/og-image.png",
+  ogImage: "https://www.evision-it.com/og-image.png",
 
   /* Brand Colors - Used across components */
   brand: {

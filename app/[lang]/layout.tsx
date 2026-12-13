@@ -89,7 +89,7 @@ export async function generateMetadata({
       },
     },
     verification: {
-      google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+      google: "BBh2xfTrLLqsPOYm34X-uGVF9W8car9KaIqt794qBXI",
       other: {
         "msvalidate.01": siteConfig.analytics.bingVerification,
       },

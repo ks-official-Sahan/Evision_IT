@@ -1,3 +1,5 @@
+import { WIDTHS } from "./lib/image-loader.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Cache Components - enables PPR (Partial Pre-Rendering)
@@ -30,12 +32,12 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
 
-  // Images - optimized for performance
   images: {
-    unoptimized: process.env.NODE_ENV === "development",
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Vercel's resizer is metered (its quota ran out and answered 402), so images are resized at build.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.mjs",
+    deviceSizes: WIDTHS,
+    imageSizes: [256],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     remotePatterns: [
       {
@@ -146,6 +148,14 @@ const nextConfig = {
       source: "/images/:path*",
       headers: [
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      ],
+    },
+    {
+      // Resized copies from scripts/resize-photos.mjs. shortcut: file names carry no hash, so a replaced
+      // image under the same name stays cached for a day; rename the file to change it at once.
+      source: "/w/:path*",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" },
       ],
     },
     {

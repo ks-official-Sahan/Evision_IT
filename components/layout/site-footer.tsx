@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
-import { siteConfig, type Locale } from "@/lib/config";
+import { siteConfig, DEFAULT_LOCALE, type Locale } from "@/lib/config";
 import { Linkedin, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react";
 
 interface SiteFooterProps {
@@ -198,6 +198,13 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             <p className="text-sm text-muted-foreground">
               {siteConfig.tagline}
             </p>
+            {/* English-only page, so it links straight to its canonical URL. */}
+            <Link
+              href={`/${DEFAULT_LOCALE}/developer`}
+              className="inline-flex min-h-11 items-center text-xs text-muted-foreground/70 transition-colors hover:text-foreground"
+            >
+              Find the developer
+            </Link>
           </div>
         </div>
       </Container>

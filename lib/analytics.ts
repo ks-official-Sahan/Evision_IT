@@ -11,7 +11,8 @@ type GA4Event =
   | "page_view"
   | "service_view"
   | "case_study_view"
-  | "blog_view";
+  | "blog_view"
+  | "developer_page_view";
 
 interface EventParams {
   [key: string]: string | number | boolean | undefined;

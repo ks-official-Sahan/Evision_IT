@@ -34,3 +34,5 @@ docs
 # docs/md
 # docs/pdf
 # docs/docx
+# resized images, made by scripts/resize-photos.mjs
+/public/w/

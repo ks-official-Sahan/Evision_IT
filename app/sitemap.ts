@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteConfig, SUPPORTED_LOCALES } from "@/lib/config";
+import { siteConfig, SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/config";
 import { services, blogPosts, caseStudies } from "@/lib/data";
 
 /**
@@ -220,5 +220,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceRoutes,
     ...blogRoutes,
     ...caseStudyRoutes,
+    // English only: one URL, not one per locale.
+    { url: `${baseUrl}/${DEFAULT_LOCALE}/developer`, priority: 0.3 },
   ];
 }

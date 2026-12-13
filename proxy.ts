@@ -18,7 +18,8 @@ export default function middleware(request: NextRequest) {
   let preferredLocale = DEFAULT_LOCALE;
 
   for (const locale of SUPPORTED_LOCALES) {
-    if (acceptLanguage.includes(locale)) {
+    // /developer is English only, so it always goes to the default-locale (canonical) URL.
+    if (pathname !== "/developer" && acceptLanguage.includes(locale)) {
       preferredLocale = locale;
       break;
     }
@@ -38,6 +39,6 @@ export default function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Match all paths except static assets, api routes, public files, etc.
-    "/((?!api|_next/static|_next/image|favicon.ico|favicon|robots.txt|sitemap|logo|images|fonts|android-chrome|apple-icon|site.webmanifest|icon.svg|placeholder.svg|.*\\.png$|.*\\.jpg$|.*\\.jpeg$|.*\\.gif$|.*\\.svg$|.*\\.ico$|.*\\.webp$).*)",
+    "/((?!api|developer/og|_next/static|_next/image|favicon.ico|favicon|robots.txt|sitemap|logo|images|fonts|android-chrome|apple-icon|site.webmanifest|icon.svg|placeholder.svg|.*\\.png$|.*\\.jpg$|.*\\.jpeg$|.*\\.gif$|.*\\.svg$|.*\\.ico$|.*\\.webp$).*)",
   ],
 };

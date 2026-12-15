@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { EstateCanvas } from "@/components/home/estate-canvas";
+import { FibreCanvas } from "@/components/home/fibre-canvas";
 import { WhatsAppIcon } from "@/components/home/icons";
 import { siteConfig, type Locale } from "@/lib/config";
 import type { HomeCopy } from "@/lib/i18n/home-copy";
@@ -17,7 +17,7 @@ export function HeroSection({ copy, locale }: HeroSectionProps) {
   return (
     <section className="estate-hero" aria-labelledby="hero-title">
       <div className="estate-hero__poster" aria-hidden="true" />
-      <EstateCanvas className="estate-hero__canvas" />
+      <FibreCanvas className="estate-hero__canvas" />
       <div className="estate-hero__scrim" aria-hidden="true" />
 
       <div className="estate-hero__inner">

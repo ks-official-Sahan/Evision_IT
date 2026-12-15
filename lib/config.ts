@@ -23,7 +23,7 @@ export const siteConfig = {
   legalName: "Evision IT (PVT) Ltd.",
   tagline: "Crafting Digital Excellence",
   description:
-    "Sri Lanka's leading IT company delivering high-performance websites, mobile apps, e-commerce solutions, and digital marketing with enterprise-grade security.",
+    "A Sri Lankan IT company building fast websites, mobile apps, online stores and digital marketing, with security built in.",
 
   /* Domain & URLs */
   url: "https://www.evision-it.com",

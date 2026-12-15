@@ -2,173 +2,180 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/brand/logo";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { siteConfig, navLinks, type Locale } from "@/lib/config";
+import { siteConfig, type Locale } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import ThemeSwitcher from "@/components/layout/theme-switcher";
-import { useTheme } from "next-themes";
+
+type NavLabels = Record<string, string>;
+
+// Five destinations; Contact lives in the action pill (Hick's law).
+const NAV = [
+  { href: "/services", key: "services" },
+  { href: "/solutions", key: "solutions" },
+  { href: "/case-studies", key: "caseStudies" },
+  { href: "/company", key: "company" },
+  { href: "/blog", key: "blog" },
+] as const;
 
 interface SiteHeaderProps {
   locale?: Locale;
+  labels?: NavLabels;
 }
 
-export function SiteHeader({ locale = "en" }: SiteHeaderProps) {
+export function SiteHeader({ locale = "en", labels = {} }: SiteHeaderProps) {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [isScrolled, setIsScrolled] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
-  const { resolvedTheme } = useTheme();
+  const [open, setOpen] = React.useState(false);
+  const t = (key: string, fallback: string) => labels[key] ?? fallback;
+  const contactLabel = t("contact", "Contact");
 
+  // Push, don't cover: the page shell slides aside and shrinks to 86%,
+  // pivoting on whatever part of the page is in view.
   React.useEffect(() => {
-    setMounted(true);
-  }, []);
+    const shell = document.querySelector<HTMLElement>("[data-page-shell]");
+    if (!shell) return;
+    if (open) {
+      shell.style.setProperty(
+        "--menu-origin-y",
+        `${window.scrollY + window.innerHeight / 2}px`,
+      );
+      shell.dataset.menu = "open";
+    } else {
+      delete shell.dataset.menu;
+    }
+  }, [open]);
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // Close the menu when the route changes.
+  React.useEffect(() => setOpen(false), [pathname]);
 
-  // Use dark logo for light theme, light logo for dark theme
-  const logoSrc =
-    mounted && resolvedTheme === "dark"
-      ? "/logo/logo_white.png"
-      : "/logo/logo_dark.png";
+  const links = NAV.map((item) => ({
+    ...item,
+    url: `/${locale}${item.href}`,
+    label: t(item.key, item.key),
+    active: pathname.startsWith(`/${locale}${item.href}`),
+  }));
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-200",
-        isScrolled
-          ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border"
-          : "bg-transparent",
-      )}
-    >
-      <Container>
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
-          <Link href={`/${locale}`} className="flex items-center gap-2">
-            {mounted ? (
-              <Image
-                src={logoSrc}
-                alt={siteConfig.name}
-                width={140}
-                height={40}
-                className="h-8 w-auto"
-                priority
-              />
-            ) : (
-              <span className="text-xl font-bold text-foreground">
-                {siteConfig.name}
-              </span>
-            )}
-          </Link>
+    <header className="site-header sticky top-0 z-50 w-full">
+      <div className="mx-auto flex h-[var(--header-h)] max-w-[88rem] items-center gap-4 px-5 sm:px-8">
+        <Link
+          href={`/${locale}`}
+          className="press -ms-2 flex h-12 shrink-0 items-center rounded-full px-2"
+          aria-label={`${siteConfig.name}, home`}
+        >
+          <Logo />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === `/${locale}`
-                  : pathname.startsWith(`/${locale}${link.href}`);
-              const href =
-                link.href === "/" ? `/${locale}` : `/${locale}${link.href}`;
-              return (
-                <Link
-                  key={link.href}
-                  href={href}
-                  className={cn(
-                    "px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                    isActive
-                      ? "text-accent"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <nav
+          aria-label="Main"
+          className="mx-auto hidden items-center gap-1 lg:flex"
+        >
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.url}
+              aria-current={link.active ? "page" : undefined}
+              className="nav-link"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-2">
-            <LanguageSwitcher currentLocale={locale} />
-            <ThemeSwitcher />
-            <Button asChild>
-              <Link href={`/${locale}/contact`}>Get Started</Link>
-            </Button>
-          </div>
+        <div className="ms-auto flex items-center gap-1 lg:ms-0">
+          <LanguageSwitcher
+            currentLocale={locale}
+            variant="ghost"
+            className="hidden sm:inline-flex"
+          />
+          <ThemeSwitcher />
+          <Button asChild size="sm" className="hidden md:inline-flex">
+            <Link href={`/${locale}/contact`}>
+              {contactLabel}
+              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+            </Link>
+          </Button>
 
-          {/* Mobile Actions */}
-          <div className="flex lg:hidden items-center gap-2">
-            <LanguageSwitcher currentLocale={locale} />
-            <ThemeSwitcher />
-            <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open menu">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[350px]">
-                <SheetHeader>
-                  <SheetTitle>{siteConfig.name}</SheetTitle>
-                </SheetHeader>
-                <nav className="mt-8 flex flex-col gap-2">
-                  {navLinks.map((link) => {
-                    const isActive =
-                      link.href === "/"
-                        ? pathname === `/${locale}`
-                        : pathname.startsWith(`/${locale}${link.href}`);
-                    const href =
-                      link.href === "/"
-                        ? `/${locale}`
-                        : `/${locale}${link.href}`;
-                    return (
-                      <Link
-                        key={link.href}
-                        href={href}
-                        onClick={() => setIsOpen(false)}
-                        className={cn(
-                          "px-4 py-3 text-base font-medium rounded-md transition-colors",
-                          isActive
-                            ? "bg-accent text-accent-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted",
-                        )}
-                      >
-                        {link.label}
-                      </Link>
-                    );
-                  })}
-                  <div className="mt-4 pt-4 border-t border-border">
-                    <Button asChild className="w-full">
-                      <Link
-                        href={`/${locale}/contact`}
-                        onClick={() => setIsOpen(false)}
-                      >
-                        Get Started
-                      </Link>
-                    </Button>
-                  </div>
+          <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
+            <DialogPrimitive.Trigger asChild>
+              <button
+                type="button"
+                className="menu-toggle press icon-btn lg:hidden"
+                aria-label="Open menu"
+              >
+                <span aria-hidden />
+                <span aria-hidden />
+              </button>
+            </DialogPrimitive.Trigger>
+            <DialogPrimitive.Portal>
+              <DialogPrimitive.Content
+                className="push-menu"
+                dir={locale === "ar" ? "rtl" : "ltr"}
+                lang={locale}
+                aria-describedby={undefined}
+              >
+                <div className="flex items-center justify-between">
+                  <DialogPrimitive.Title className="text-sm font-medium text-muted-foreground">
+                    {siteConfig.name}
+                  </DialogPrimitive.Title>
+                  <DialogPrimitive.Close
+                    className="menu-toggle press icon-btn"
+                    data-open
+                    aria-label="Close menu"
+                  >
+                    <span aria-hidden />
+                    <span aria-hidden />
+                  </DialogPrimitive.Close>
+                </div>
+
+                <nav aria-label="Main" className="mt-8 flex flex-col">
+                  <Link
+                    href={`/${locale}`}
+                    className="push-menu__link"
+                    aria-current={pathname === `/${locale}` ? "page" : undefined}
+                  >
+                    {t("home", "Home")}
+                  </Link>
+                  {links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.url}
+                      aria-current={link.active ? "page" : undefined}
+                      className="push-menu__link"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
+
+                <div className="mt-auto flex flex-col gap-3 pt-8">
+                  <Button asChild size="lg" className="w-full">
+                    <Link href={`/${locale}/contact`}>
+                      {contactLabel}
+                      <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+                    </Link>
+                  </Button>
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href={`tel:${siteConfig.contact.phone}`}
+                      className="text-sm font-medium text-muted-foreground tabular-nums"
+                      dir="ltr"
+                    >
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                    <LanguageSwitcher currentLocale={locale} variant="ghost" />
+                  </div>
+                </div>
+              </DialogPrimitive.Content>
+            </DialogPrimitive.Portal>
+          </DialogPrimitive.Root>
         </div>
-      </Container>
+      </div>
     </header>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { cacheLife } from "next/cache";
-import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { siteConfig, DEFAULT_LOCALE, type Locale } from "@/lib/config";
 import { Linkedin, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react";
@@ -61,29 +61,14 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
 
   const footerLinks = getFooterLinks(locale);
   return (
-    <footer className="border-t border-border bg-muted/30">
+    <footer className="border-t border-hairline bg-field">
       <Container>
         <div className="py-12 lg:py-16">
           <div className="grid gap-8 lg:grid-cols-5">
             {/* Brand Column */}
             <div className="lg:col-span-2">
               <Link href={`/${locale}`} className="inline-block">
-                {/* Light theme logo (shown in light mode) */}
-                <Image
-                  src="/logo/logo_dark.png"
-                  alt={siteConfig.name}
-                  width={160}
-                  height={50}
-                  className="h-10 w-auto dark:hidden"
-                />
-                {/* Dark theme logo (shown in dark mode) */}
-                <Image
-                  src="/logo/logo_light.png"
-                  alt={siteConfig.name}
-                  width={160}
-                  height={50}
-                  className="h-10 w-auto hidden dark:block"
-                />
+          <Logo />
               </Link>
               <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
                 {siteConfig.description}
@@ -91,17 +76,17 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
               <div className="mt-6 space-y-3">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="flex min-h-11 items-center gap-2.5 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <Mail className="h-4 w-4" />
                   {siteConfig.contact.email}
                 </a>
                 <a
                   href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="flex min-h-11 items-center gap-2.5 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <Phone className="h-4 w-4" />
-                  {siteConfig.contact.phone}
+                  <span dir="ltr">{siteConfig.contact.phoneDisplay}</span>
                 </a>
                 <p className="flex items-start gap-2 text-sm text-muted-foreground">
                   <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
@@ -115,7 +100,7 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-md bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                    className="press flex size-11 items-center justify-center rounded-full border border-hairline text-muted-foreground transition-colors hover:text-foreground"
                     aria-label={social.label}
                   >
                     <social.icon className="h-4 w-4" />
@@ -126,13 +111,13 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
 
             {/* Links Columns */}
             <div>
-              <h3 className="font-semibold text-foreground">Solutions</h3>
-              <ul className="mt-4 space-y-2">
+              <h3 className="font-display text-sm font-semibold text-foreground">Solutions</h3>
+              <ul className="mt-3">
                 {footerLinks.solutions.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
                     </Link>
@@ -142,13 +127,13 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             </div>
 
             <div>
-              <h3 className="font-semibold text-foreground">Services</h3>
-              <ul className="mt-4 space-y-2">
+              <h3 className="font-display text-sm font-semibold text-foreground">Services</h3>
+              <ul className="mt-3">
                 {footerLinks.services.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
                     </Link>
@@ -158,26 +143,26 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             </div>
 
             <div>
-              <h3 className="font-semibold text-foreground">Company</h3>
-              <ul className="mt-4 space-y-2">
+              <h3 className="font-display text-sm font-semibold text-foreground">Company</h3>
+              <ul className="mt-3">
                 {footerLinks.company.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <h3 className="mt-6 font-semibold text-foreground">Legal</h3>
-              <ul className="mt-4 space-y-2">
+              <h3 className="mt-6 font-display text-sm font-semibold text-foreground">Legal</h3>
+              <ul className="mt-3">
                 {footerLinks.legal.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
                     </Link>
@@ -189,7 +174,7 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-border py-6">
+        <div className="border-t border-hairline py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
@@ -201,7 +186,7 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             {/* English-only page, so it links straight to its canonical URL. */}
             <Link
               href={`/${DEFAULT_LOCALE}/developer`}
-              className="inline-flex min-h-11 items-center text-xs text-muted-foreground/70 transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               Find the developer
             </Link>

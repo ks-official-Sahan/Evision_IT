@@ -63,7 +63,12 @@
     "cloudInfrastructure": {
       "name": "Cloud & Infrastructure",
       "description": "Scalable cloud solutions and network infrastructure for reliable, high-performance operations.",
-      "features": ["Cloud Migration", "Network Design", "DevOps", "Monitoring"]
+      "features": [
+        "Cloud Migration",
+        "Network Design",
+        "DevOps",
+        "Monitoring"
+      ]
     },
     "cybersecurity": {
       "name": "Cybersecurity",
@@ -209,11 +214,11 @@
     "q1": "What is your typical project timeline?",
     "a1": "Project timelines vary based on scope. Simple websites take 4-6 weeks, while complex applications may take 3-6 months. We'll provide a detailed timeline during the discovery phase.",
     "q2": "Do you offer ongoing support?",
-    "a2": "Yes, we offer comprehensive managed support packages including 24/7 monitoring, security updates, and performance optimization.",
+    "a2": "Yes. After launch we offer support plans with updates, security patches, monitoring and help when something breaks.",
     "q3": "What technologies do you use?",
     "a3": "We specialize in modern web technologies: Next.js, React, Node.js, MongoDB, AWS, and cloud-native architectures.",
     "q4": "Can you migrate our existing system?",
-    "a4": "Absolutely. We have extensive experience migrating legacy systems to modern architectures with zero downtime.",
+    "a4": "Yes. We plan the move step by step and schedule the switch-over for a quiet time, so your business keeps running.",
     "q5": "How do you approach security?",
     "a5": "Security is built into every stage: secure architecture design, code scanning, penetration testing, and ongoing monitoring.",
     "q6": "Do you provide training for our team?",
@@ -422,5 +427,146 @@
   "loading": {
     "text": "Loading...",
     "pleaseWait": "Please wait..."
+  },
+  "home": {
+    "hero": {
+      "titleA": "Websites, apps and IT",
+      "titleB": "for growing businesses.",
+      "lede": "We design, build and look after the software your business runs on. One team in Nugegoda, working with clients across Sri Lanka and abroad.",
+      "cta": "Book a free consultation",
+      "whatsapp": "Chat on WhatsApp",
+      "place": "Nugegoda, Sri Lanka",
+      "jump": "Jump to a service"
+    },
+    "lots": {
+      "title": "What we build and look after",
+      "intro": "Start with the one you need now. Most clients add the next when they are ready.",
+      "hint": "Drag, swipe or use the arrows",
+      "prev": "Previous service",
+      "next": "Next service",
+      "more": "See how it works",
+      "items": [
+        {
+          "key": "products",
+          "short": "Websites & apps",
+          "name": "Websites, apps and online stores",
+          "body": "Fast sites, mobile apps and shops that customers can find, trust and buy from.",
+          "points": [
+            "Business websites",
+            "Mobile apps",
+            "E-commerce",
+            "SEO and ads"
+          ],
+          "href": "/services"
+        },
+        {
+          "key": "cloud",
+          "short": "Cloud",
+          "name": "Cloud and infrastructure",
+          "body": "Hosting, email, networks and backups set up properly, so the basics stop breaking.",
+          "points": [
+            "Cloud migration",
+            "Business email",
+            "Networks",
+            "Backups"
+          ],
+          "href": "/solutions"
+        },
+        {
+          "key": "security",
+          "short": "Security",
+          "name": "Security checks",
+          "body": "We find the weak spots in your systems and fix them before someone else finds them.",
+          "points": [
+            "Security audits",
+            "Penetration tests",
+            "Staff training",
+            "Compliance help"
+          ],
+          "href": "/solutions"
+        },
+        {
+          "key": "managed",
+          "short": "IT support",
+          "name": "Managed IT support",
+          "body": "One team to call for updates, fixes and advice, so your staff can get on with their work.",
+          "points": [
+            "Help desk",
+            "Updates and patches",
+            "Monitoring",
+            "IT planning"
+          ],
+          "href": "/solutions"
+        }
+      ]
+    },
+    "goal": {
+      "title": "Where should we start?",
+      "intro": "Pick what you need first. We will carry it to the contact form for you.",
+      "cta": "Ask about this",
+      "note": "Already filled in on the next page. You can change it there.",
+      "items": [
+        {
+          "topic": "web-development",
+          "label": "A new website",
+          "body": "We plan the pages, write with you, design and build the site, and hand it over with a short training call."
+        },
+        {
+          "topic": "ecommerce",
+          "label": "Sell online",
+          "body": "A store with local payment options, delivery settings and stock you can manage from your phone."
+        },
+        {
+          "topic": "mobile-apps",
+          "label": "A mobile app",
+          "body": "We start with the one task your customers repeat most, ship that well, then grow the app from real use."
+        },
+        {
+          "topic": "cybersecurity",
+          "label": "Fix or secure our IT",
+          "body": "We look at what you run today, list what is risky, and fix the urgent items first."
+        }
+      ]
+    },
+    "process": {
+      "title": "How a project climbs",
+      "intro": "Four steps with the same team. You get a written proposal before any work starts.",
+      "here": "You are here",
+      "steps": [
+        {
+          "name": "Free consultation",
+          "body": "You tell us the goal. We ask about customers, budget and timing."
+        },
+        {
+          "name": "Proposal",
+          "body": "A written plan with scope, timeline and price. Nothing starts until you agree."
+        },
+        {
+          "name": "Build",
+          "body": "Short cycles with a working preview you can click, so there are no surprises."
+        },
+        {
+          "name": "Launch and care",
+          "body": "We go live together, then stay on for fixes, updates and the next step."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions owners ask first"
+    },
+    "close": {
+      "title": "Tell us what you want to build.",
+      "body": "The first call is free and there is no obligation. You leave with a clear proposal: scope, timeline and price.",
+      "cta": "Book a free consultation",
+      "or": "Or reach us directly",
+      "call": "Call",
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    },
+    "dock": {
+      "label": "Quick contact",
+      "open": "Contact options",
+      "close": "Close contact options"
+    }
   }
 }

@@ -1,44 +1,48 @@
+"use client";
+
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
-import { Sun, Moon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface ThemeSwitcherProps {
   className?: string;
-  variant?: "outline" | "ghost";
 }
 
-const ThemeSwitcher = ({
-  variant = "outline",
-  className,
-}: ThemeSwitcherProps) => {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <Button variant={variant} size="icon" className={className} disabled>
-        <span className="h-5 w-5" />
-      </Button>
-    );
-  }
+/**
+ * Sun that turns into a moon. The shape is driven by the `.dark` class on
+ * <html>, so it renders correctly before hydration and never flashes.
+ */
+export default function ThemeSwitcher({ className }: ThemeSwitcherProps) {
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <Button
-      variant={variant}
-      size="icon"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      aria-label="Toggle theme"
-      className={className}
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label="Switch between light and dark theme"
+      className={cn("theme-toggle press icon-btn", className)}
     >
-      <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-    </Button>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <mask id="theme-toggle-moon">
+          <rect width="24" height="24" fill="#fff" />
+          <circle className="theme-toggle__bite" cx="24" cy="4" r="9" fill="#000" />
+        </mask>
+        <circle
+          className="theme-toggle__body"
+          cx="12"
+          cy="12"
+          r="5"
+          fill="currentColor"
+          mask="url(#theme-toggle-moon)"
+        />
+        <g
+          className="theme-toggle__rays"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4" />
+        </g>
+      </svg>
+    </button>
   );
-};
-
-export default ThemeSwitcher;
+}

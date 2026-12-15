@@ -24,6 +24,16 @@ export function ContactForm({ locale }: ContactFormProps) {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isSuccess, setIsSuccess] = React.useState(false);
   const { toast } = useToast();
+  const projectTypeRef = React.useRef<HTMLSelectElement>(null);
+
+  // Carry the goal picked on the home page (?topic=…) into the form.
+  React.useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    const select = projectTypeRef.current;
+    if (topic && select && Array.from(select.options).some((o) => o.value === topic)) {
+      select.value = topic;
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -199,7 +209,9 @@ export function ContactForm({ locale }: ContactFormProps) {
               </label>
               <div className="relative">
                 <select
+                  ref={projectTypeRef}
                   name="projectType"
+                  aria-label="Project Type"
                   className="flex h-10 w-full rounded-md border border-input/50 bg-background/50 px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus:border-accent/50 focus:bg-background/80 transition-all appearance-none"
                   disabled={isSubmitting}
                 >

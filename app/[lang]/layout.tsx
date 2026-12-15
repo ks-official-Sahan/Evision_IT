@@ -16,7 +16,7 @@ import {
   LOCALE_LABELS,
   type Locale,
 } from "@/lib/config";
-import { getValidLocale } from "@/lib/i18n/get-dict";
+import { getDictionary, getValidLocale } from "@/lib/i18n/get-dict";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -136,6 +136,7 @@ export default async function LocaleLayout({
   const locale = getValidLocale(lang) as Locale;
   const localeLabel = LOCALE_LABELS[locale];
   const direction = localeLabel.dir;
+  const dict = await getDictionary(locale);
 
   return (
     <>
@@ -147,15 +148,20 @@ export default async function LocaleLayout({
 
       {/* Alternate language links are handled by generateMetadata in layout head */}
 
-      <div dir={direction} className="relative flex min-h-screen flex-col">
-        <SiteHeader locale={locale} />
-        <main id="main-content" className="flex-1 z-2">
+      <div
+        lang={locale}
+        dir={direction}
+        data-page-shell
+        className="page-shell relative flex min-h-screen flex-col bg-background"
+      >
+        <SiteHeader locale={locale} labels={dict.nav} />
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <SiteFooter locale={locale} />
 
         {/* Floating CTA for quick contact */}
-        <FloatingCTA locale={locale} />
+        <FloatingCTA locale={locale} labels={dict.home?.dock} />
       </div>
     </>
   );

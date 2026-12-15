@@ -1,216 +1,203 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./estate.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================================
-   LIGHT MODE - Evision IT Brand Colors
+   TERRACED ESTATE — design tokens
+   Light = "morning mist" over the estate. Dark = "blue hour".
+   Semantic names are shared with every page; only values live here.
    ============================================================================ */
 
 :root {
-  /* Brand Core Colors */
-  --brand-primary: #0a1665; /* Evision Blue - Trust, Stability */
-  --brand-accent: #25bbe8; /* Cyan - Innovation, Action */
-  --brand-secondary: #005a5a; /* Teal - Balance, Sophistication */
+  /* World */
+  --ground: #eef1ec;
+  --field: #e3e8e1;
+  --raised: #f8faf6;
+  --mist: #0a1665;
+  --contour: #0b6f8c;
+  --lamp: #97500f;
+  --hairline: rgb(10 22 101 / 0.14);
 
-  /* Semantic Neutral - Light Mode */
-  --background: #f5f5f5; /* Soft Neutral White (not pure white) */
-  --foreground: #0a1665; /* Evision Blue for text */
-  --card: #ffffff; /* Pure white for card backgrounds */
-  --card-foreground: #0a1665; /* Text on cards */
-  --popover: #ffffff;
+  /* Brand */
+  --brand-primary: #0a1665;
+  --brand-accent: #0b6f8c;
+  --brand-secondary: #005a5a;
+
+  /* Semantic */
+  --background: var(--ground);
+  --foreground: #0a1665;
+  --card: var(--raised);
+  --card-foreground: #0a1665;
+  --popover: var(--raised);
   --popover-foreground: #0a1665;
-
-  /* Primary Actions */
-  --primary: #0a1665; /* Evision Blue */
-  --primary-foreground: #ffffff;
-
-  /* Secondary Actions */
-  --secondary: #f0f4f8; /* Very Light Blue-Gray */
+  --primary: #0a1665;
+  --primary-foreground: #f8faf6;
+  --secondary: var(--field);
   --secondary-foreground: #0a1665;
-
-  /* Muted/Inactive States */
-  --muted: #e8edf5; /* Light Blue-Gray */
-  --muted-foreground: #3d4a5c; /* WCAG AAA ~7.2:1 contrast on #f5f5f5 */
-
-  /* High Contrast Accessibility Tokens (WCAG 2.2 AAA) */
-  --text-high-contrast: #1a1a2e; /* ~12:1 on white - critical text */
-  --text-subtle: #4a5568; /* ~6.5:1 on #f5f5f5 - secondary text */
-  --text-on-accent: #0a1665; /* Dark text on cyan accent */
-
-  /* Accent (CTA, highlights) */
-  --accent: #25bbe8; /* Cyan */
-  --accent-foreground: #0a1665; /* Dark text on cyan */
-
-  /* Destructive (Errors, warnings) */
-  --destructive: #dc2626; /* Red */
+  --muted: var(--field);
+  --muted-foreground: #3b4566; /* 8.3:1 on ground */
+  --text-high-contrast: #060d40;
+  --text-subtle: #4a5372; /* 6.6:1 on ground */
+  --text-on-accent: #f8faf6;
+  --accent: #0b6f8c; /* 5.0:1 on ground */
+  --accent-foreground: #f8faf6;
+  --destructive: #b42318;
   --destructive-foreground: #ffffff;
+  --border: rgb(10 22 101 / 0.16);
+  --input: rgb(10 22 101 / 0.28);
+  --ring: #0b6f8c;
 
-  /* Borders & Inputs */
-  --border: #e0e8f5; /* Light Blue-Gray border */
-  --input: #f0f4f8; /* Input background (light) */
-  --ring: #25bbe8; /* Focus ring color (Cyan) */
+  --chart-1: #0a1665;
+  --chart-2: #0b6f8c;
+  --chart-3: #005a5a;
+  --chart-4: #97500f;
+  --chart-5: #4a5372;
 
-  /* Chart Colors */
-  --chart-1: #25bbe8; /* Cyan */
-  --chart-2: #0a1665; /* Blue */
-  --chart-3: #005a5a; /* Teal */
-  --chart-4: #10b981; /* Green (success) */
-  --chart-5: #eb9606; /* Orange (warning) */
+  --radius: 0.75rem;
 
-  /* Border Radius */
-  --radius: 0.5rem;
-
-  /* Sidebar (Navigation) */
-  --sidebar: #ffffff;
+  --sidebar: var(--raised);
   --sidebar-foreground: #0a1665;
   --sidebar-primary: #0a1665;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f0f4f8;
+  --sidebar-primary-foreground: #f8faf6;
+  --sidebar-accent: var(--field);
   --sidebar-accent-foreground: #0a1665;
-  --sidebar-border: #e0e8f5;
-  --sidebar-ring: #25bbe8;
+  --sidebar-border: var(--border);
+  --sidebar-ring: #0b6f8c;
 
-  /* Typography Tokens */
+  /* Type: display face + body face; script fallbacks follow the Latin face */
+  --font-script:
+    var(--font-noto-sinhala), var(--font-noto-tamil), var(--font-noto-arabic);
   --font-sans:
-    "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    var(--font-geist-sans), var(--font-script), -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display:
+    var(--font-schibsted), var(--font-script), var(--font-geist-sans),
     sans-serif;
   --font-mono:
-    "Geist Mono", "Geist Mono Fallback", "SF Mono", Monaco, "Cascadia Code",
-    "Roboto Mono", Courier, monospace;
+    var(--font-geist-mono), "SF Mono", Monaco, "Cascadia Code", monospace;
 
-  /* Shadows & Depth */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  /* Depth: light from above, shadow falls down */
+  --shadow-sm: 0 1px 2px 0 rgb(10 22 101 / 0.06);
+  --shadow-md: 0 4px 10px -2px rgb(10 22 101 / 0.1);
+  --shadow-lg: 0 12px 24px -8px rgb(10 22 101 / 0.16);
+  --shadow-xl: 0 24px 48px -16px rgb(10 22 101 / 0.22);
+  --edge-lit: inset 0 1px 0 rgb(255 255 255 / 0.7);
 
-  /* Glassmorphism - Optimized per WCAG & Performance */
-  --glass-blur: blur(8px); /* Reduced from 10px for GPU efficiency */
-  --glass-bg: rgba(
-    255,
-    255,
-    255,
-    0.78
-  ); /* Increased opacity for text readability */
-  --glass-border: rgba(255, 255, 255, 0.25);
-  --glass-text-overlay: rgba(255, 255, 255, 0.35); /* Text backing layer */
+  /* Legacy surface tokens still used by inner pages */
+  --glass-blur: blur(8px);
+  --glass-bg: rgb(248 250 246 / 0.86);
+  --glass-border: rgb(10 22 101 / 0.12);
+  --glass-text-overlay: rgb(248 250 246 / 0.5);
+  --card-hover-bg: rgb(11 111 140 / 0.06);
+  --card-active-bg: rgb(11 111 140 / 0.12);
+  --glass-card-border-hover: rgb(11 111 140 / 0.4);
 
-  /* Enhanced UI/UX Tokens */
-  --card-hover-bg: rgba(
-    37,
-    187,
-    232,
-    0.06
-  ); /* Subtle accent overlay on hover */
-  --card-active-bg: rgba(37, 187, 232, 0.12); /* Active/selected state */
-  --glass-card-border-hover: rgba(
-    37,
-    187,
-    232,
-    0.35
-  ); /* Enhanced border on hover */
-
-  /* Animation Timing Tokens */
-  --animation-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --animation-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --animation-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.6%,
+    1.061 22.4%, 1.078 25.4%, 1.07 29.3%, 1.012 38.2%, 0.993 44.3%, 1
+  );
+  --animation-smooth: var(--ease-out);
+  --animation-bounce: var(--ease-spring);
+  --animation-spring: var(--ease-out);
   --animation-duration-fast: 150ms;
-  --animation-duration-base: 300ms;
-  --animation-duration-slow: 500ms;
+  --animation-duration-base: 240ms;
+  --animation-duration-slow: 420ms;
 
-  /* Spotlight Effect (for hover cards) */
   --spotlight-size: 300px;
-  --spotlight-opacity: 0.15;
+  --spotlight-opacity: 0.1;
+
+  color-scheme: light;
 }
 
-/* ============================================================================
-   DARK MODE - Evision IT Brand Colors (OLED-Friendly)
-   ============================================================================ */
-
 .dark {
-  /* Brand Core Colors - Dark Variants */
-  --brand-primary: #919fba; /* Muted Blue (not bright) */
-  --brand-accent: #25bbe8; /* Cyan (kept vibrant for contrast) */
-  --brand-secondary: #80acac; /* Muted Teal */
+  --ground: #0b1030;
+  --field: #141b44;
+  --raised: #1a2252;
+  --mist: #e9edf3;
+  --contour: #6fd6f4;
+  --lamp: #f3b25e;
+  --hairline: rgb(233 237 243 / 0.12);
 
-  /* Semantic Neutral - Dark Mode (OLED-Friendly) */
-  --background: #121212; /* Raisin Black (not pure #000000) */
-  --foreground: #e8e8e8; /* Off-white text */
-  --card: #1a1a1a; /* Slightly lighter than background */
-  --card-foreground: #e8e8e8;
-  --popover: #1a1a1a;
-  --popover-foreground: #e8e8e8;
+  --brand-primary: #a9b6e8;
+  --brand-accent: #6fd6f4;
+  --brand-secondary: #4fb3b3;
 
-  /* Primary Actions */
-  --primary: #e8e8e8; /* Off-white buttons */
-  --primary-foreground: #121212; /* Dark text on light buttons */
+  --background: var(--ground);
+  --foreground: rgb(233 237 243 / 0.92);
+  --card: var(--field);
+  --card-foreground: rgb(233 237 243 / 0.92);
+  --popover: var(--raised);
+  --popover-foreground: rgb(233 237 243 / 0.92);
+  --primary: #6fd6f4; /* 11.1:1 on ground */
+  --primary-foreground: #0b1030;
+  --secondary: var(--raised);
+  --secondary-foreground: rgb(233 237 243 / 0.92);
+  --muted: var(--field);
+  --muted-foreground: #aab3cf; /* 8.9:1 on ground */
+  --text-high-contrast: #f3f5f9;
+  --text-subtle: #959fbf; /* 7.1:1 on ground */
+  --text-on-accent: #0b1030;
+  --accent: #6fd6f4;
+  --accent-foreground: #0b1030;
+  --destructive: #ff8a7a;
+  --destructive-foreground: #0b1030;
+  --border: rgb(233 237 243 / 0.13);
+  --input: rgb(233 237 243 / 0.24);
+  --ring: #6fd6f4;
 
-  /* Secondary Actions */
-  --secondary: #2a2a2a; /* Slightly elevated surface */
-  --secondary-foreground: #e8e8e8;
+  --chart-1: #6fd6f4;
+  --chart-2: #a9b6e8;
+  --chart-3: #4fb3b3;
+  --chart-4: #f3b25e;
+  --chart-5: #959fbf;
 
-  /* Muted/Inactive States */
-  --muted: #3a3a3a; /* Mid-gray */
-  --muted-foreground: #b8b8b8; /* WCAG AAA ~7.5:1 on #121212 */
+  --sidebar: var(--field);
+  --sidebar-foreground: rgb(233 237 243 / 0.92);
+  --sidebar-primary: #6fd6f4;
+  --sidebar-primary-foreground: #0b1030;
+  --sidebar-accent: var(--raised);
+  --sidebar-accent-foreground: rgb(233 237 243 / 0.92);
+  --sidebar-border: var(--border);
+  --sidebar-ring: #6fd6f4;
 
-  /* High Contrast Accessibility Tokens (WCAG 2.2 AAA) - Dark Mode */
-  --text-high-contrast: #f5f5f5; /* ~13:1 on #121212 - critical text */
-  --text-subtle: #a3a3a3; /* ~6.8:1 on #121212 - secondary text */
-  --text-on-accent: #0a1665; /* Dark text on cyan accent */
-
-  /* Accent (CTA, highlights) */
-  --accent: #25bbe8; /* Cyan (vibrant for dark mode) */
-  --accent-foreground: #121212; /* Dark text on cyan */
-
-  /* Destructive */
-  --destructive: #fca5a5; /* Light Red (better visibility on dark) */
-  --destructive-foreground: #121212;
-
-  /* Borders & Inputs */
-  --border: #3a3a3a; /* Dark gray border */
-  --input: #2a2a2a; /* Dark input background */
-  --ring: #25bbe8; /* Focus ring (Cyan) */
-
-  /* Chart Colors */
-  --chart-1: #25bbe8; /* Cyan */
-  --chart-2: #919fba; /* Muted Blue */
-  --chart-3: #80acac; /* Muted Teal */
-  --chart-4: #6ee7b7; /* Light Green */
-  --chart-5: #eb9606; /* Orange */
-
-  /* Sidebar */
-  --sidebar: #1a1a1a;
-  --sidebar-foreground: #e8e8e8;
-  --sidebar-primary: #25bbe8;
-  --sidebar-primary-foreground: #121212;
-  --sidebar-accent: #2a2a2a;
-  --sidebar-accent-foreground: #e8e8e8;
-  --sidebar-border: #3a3a3a;
-  --sidebar-ring: #25bbe8;
-
-  /* Shadows & Depth (lighter on dark) */
+  /* On dark, closer = lighter: depth is a lit top edge plus a soft glow, not a cast shadow */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6);
+  --shadow-md: 0 6px 14px -4px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 14px 30px -10px rgb(0 0 0 / 0.55);
+  --shadow-xl: 0 28px 56px -18px rgb(0 0 0 / 0.6);
+  --edge-lit: inset 0 1px 0 rgb(233 237 243 / 0.1);
 
-  /* Glassmorphism - Dark Mode - Optimized */
-  --glass-blur: blur(8px); /* Reduced for GPU efficiency */
-  --glass-bg: rgba(26, 26, 26, 0.72); /* Increased for text contrast */
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-text-overlay: rgba(0, 0, 0, 0.45); /* Text backing layer */
+  --glass-bg: rgb(20 27 68 / 0.86);
+  --glass-border: rgb(233 237 243 / 0.12);
+  --glass-text-overlay: rgb(11 16 48 / 0.5);
+  --card-hover-bg: rgb(111 214 244 / 0.07);
+  --card-active-bg: rgb(111 214 244 / 0.14);
+  --glass-card-border-hover: rgb(111 214 244 / 0.42);
+  --spotlight-opacity: 0.08;
 
-  /* Enhanced UI/UX Tokens - Dark Mode */
-  --card-hover-bg: rgba(37, 187, 232, 0.08);
-  --card-active-bg: rgba(37, 187, 232, 0.15);
-  --glass-card-border-hover: rgba(37, 187, 232, 0.45);
-  --spotlight-opacity: 0.12;
+  color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --color-ground: var(--ground);
+  --color-field: var(--field);
+  --color-raised: var(--raised);
+  --color-mist: var(--mist);
+  --color-contour: var(--contour);
+  --color-lamp: var(--lamp);
+  --color-hairline: var(--hairline);
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-drawer: var(--ease-drawer);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -271,11 +258,18 @@
 @layer base {
   * {
     @apply border-border;
-    outline-color: hsl(var(--ring) / 0.5);
+    outline-color: var(--ring);
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -290,39 +284,53 @@
     letter-spacing: 0.01em; /* Slight increase per dark mode best practices */
   }
 
-  .dark p,
-  .dark li,
-  .dark span:not(.sr-only) {
-    font-weight: 450; /* Slightly heavier to counter thinning effect on dark backgrounds */
+
+  /* Type scale: display face for headings, body face for reading */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
   }
 
-  /* Responsive Typography - Fluid Sizing */
   h1 {
-    @apply text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight;
-    line-height: 1.2;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.04;
   }
 
   h2 {
-    @apply text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight;
-    line-height: 1.3;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
   }
 
   h3 {
-    @apply text-2xl sm:text-3xl font-semibold tracking-tight;
-    line-height: 1.4;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
   }
 
   h4 {
-    @apply text-xl font-semibold;
-    line-height: 1.4;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
   }
 
-  body,
-  p,
-  span,
-  li {
-    font-size: clamp(0.875rem, 2vw, 1.125rem);
-    line-height: 1.5;
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :is(:lang(si), :lang(ta)) :is(h1, h2, h3, h4) {
+    letter-spacing: 0;
+    line-height: 1.3;
   }
 
   /* Screen Reader Only */
@@ -535,15 +543,10 @@
     @apply hover:shadow-[0_0_20px_rgba(37,187,232,0.5)] transition-shadow duration-200;
   }
 
-  /* Gradient Text */
-  .text-gradient {
-    @apply bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent;
-    background-size: 200% auto;
-    animation: gradient-flow 3s ease infinite;
-  }
 
+  /* Solid on purpose: gradient text reads as template. */
   .text-gradient-accent {
-    @apply bg-gradient-to-r from-[#25bbe8] to-[#005a5a] bg-clip-text text-transparent;
+    color: var(--contour);
   }
 
   /* Section Gradients */

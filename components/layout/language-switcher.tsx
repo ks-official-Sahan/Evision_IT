@@ -54,10 +54,10 @@ export function LanguageSwitcher({
         <Button
           variant={variant}
           size="sm"
-          className={cn("gap-2 h-9", className)}
+          className={cn("gap-2 px-3", className)}
           aria-label="Select language"
         >
-          <Globe className="h-5 w-5" />
+          <Globe aria-hidden />
           {/* <span className="hidden sm:inline">{currentLabel.name}</span> */}
           <span className="text-sm">{currentLocale.toUpperCase()}</span>
         </Button>

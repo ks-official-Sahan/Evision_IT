@@ -138,7 +138,8 @@ const nextConfig = {
       source: "/:path*",
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
-        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        // The portfolio (sahansachintha.com) shows this site in a click-to-load live preview, so its origins may frame public pages.
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://sahansachintha.com https://sahansachintha.vercel.app https://sahansac.vercel.app https://sahans.vercel.app" },
         { key: "X-XSS-Protection", value: "1; mode=block" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         {

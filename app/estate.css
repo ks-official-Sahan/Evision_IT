@@ -480,9 +480,10 @@ body:has(.page-shell[dir="rtl"][data-menu="open"])::before {
   animation-delay: 90ms;
   color: color-mix(in oklab, var(--foreground) 72%, var(--contour));
 }
+/* Painted from the first frame (no clip, no opacity) so the headline counts for LCP. */
 @keyframes rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(0.3em);
   }
 }
 .estate-hero__lede {
@@ -518,7 +519,6 @@ body:has(.page-shell[dir="rtl"][data-menu="open"])::before {
 }
 @keyframes fade-up {
   from {
-    opacity: 0;
     transform: translateY(10px);
   }
 }

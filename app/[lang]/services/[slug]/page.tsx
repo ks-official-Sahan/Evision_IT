@@ -74,13 +74,12 @@ export async function generateMetadata({
       type: "article",
     },
     alternates: {
-      canonical: `${siteConfig.url}/${locale}/services/${slug}`,
-      languages: Object.fromEntries(
-        SUPPORTED_LOCALES.map((l) => [
-          l,
-          `${siteConfig.url}/${l}/services/${slug}`,
-        ]),
-      ),
+      // Service details are English-only: every locale path points at /en.
+      canonical: `${siteConfig.url}/en/services/${slug}`,
+      languages: {
+        en: `${siteConfig.url}/en/services/${slug}`,
+        "x-default": `${siteConfig.url}/en/services/${slug}`,
+      },
     },
   };
 }
@@ -140,21 +139,6 @@ export default async function ServicePage({ params }: PageProps) {
       <JsonLd data={faqSchema} />
 
       {/* SEO-optimized screen reader content */}
-      <div className="sr-only">
-        <h1>{service.title} Services in Sri Lanka by Evision IT</h1>
-        <p>
-          Professional {service.title.toLowerCase()} services including{" "}
-          {service.features?.slice(0, 3).join(", ")}. We solve challenges like{" "}
-          {Array.isArray(service.problems)
-            ? service.problems
-                .slice(0, 2)
-                .map((p: any) => p.title || p)
-                .join(", ")
-            : "business challenges"}
-          . Our proven process ensures quality delivery. Contact Evision IT for
-          expert {service.shortTitle.toLowerCase()} solutions.
-        </p>
-      </div>
 
       {/* Hero Section */}
       <Section className="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24">

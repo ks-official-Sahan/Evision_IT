@@ -303,16 +303,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
       <FloatingToc items={tocItems} title="Terms of Service" />
 
       {/* Sr-only SEO content */}
-      <div className="sr-only">
-        <h1>Terms of Service - Evision IT Legal Agreement</h1>
-        <p>
-          Evision IT terms of service outline the legal agreement between you
-          and Evision IT when using our website and services. Learn about
-          acceptable use, intellectual property rights, limitation of liability,
-          prohibited activities, and governing law. By using our services, you
-          agree to these terms.
-        </p>
-      </div>
 
       {/* Hero Section */}
       <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">

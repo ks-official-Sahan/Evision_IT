@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { GlassCardArticle } from "@/components/ui/glass-card-article";
 import { AuthorCard } from "@/components/ui/author-card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { blogPosts, type BlogPost } from "@/lib/data";
+import type { BlogPost } from "@/lib/data";
 import {
   Calendar,
   ArrowRight,
@@ -30,12 +30,15 @@ interface BlogClientContentProps {
   locale: Locale;
   dict?: Record<string, unknown>;
   featuredPosts?: BlogPost[];
+  // Passed from the server without article bodies, so they stay out of the bundle.
+  posts: BlogPost[];
 }
 
 function BlogContent({
   locale,
   dict,
   featuredPosts = [],
+  posts: blogPosts,
 }: BlogClientContentProps) {
   const searchParams = useSearchParams();
   const selectedCategory = searchParams.get("category");
@@ -102,11 +105,6 @@ function BlogContent({
               <h2 className="text-xl font-semibold">
                 {blogDict.featured || "Featured Articles"}
               </h2>
-              {/* Screen reader only description */}
-              <span className="sr-only">
-                Explore our top recommended articles on digital transformation,
-                technology, and business growth
-              </span>
             </div>
 
             {/* Featured Grid - Bento Style */}
@@ -472,14 +470,10 @@ function BlogContent({
   );
 }
 
-export function BlogClientContent({
-  locale,
-  dict,
-  featuredPosts,
-}: BlogClientContentProps) {
+export function BlogClientContent(props: BlogClientContentProps) {
   return (
     <Suspense fallback={<div className="h-96" />}>
-      <BlogContent locale={locale} dict={dict} featuredPosts={featuredPosts} />
+      <BlogContent {...props} />
     </Suspense>
   );
 }

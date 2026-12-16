@@ -8,9 +8,9 @@ const { contact } = siteConfig;
 
 export const LLMS_TXT = `# Evision IT
 
-> Sri Lanka's IT company delivering high-performance websites, mobile apps, e-commerce solutions, and digital marketing with enterprise-grade security.
+> A Sri Lankan IT company, founded in 2020, that builds websites, mobile apps and online stores, and sets up and looks after cloud, networks and security for small and mid-size businesses.
 
-Evision IT (legal name: ${siteConfig.legalName}) is an IT services company based in Nugegoda, Sri Lanka. Site available in English (en), Sinhala (si), Tamil (ta) and Arabic (ar); English pages below are the canonical set.
+Evision IT (legal name: ${siteConfig.legalName}) is a registered IT services company in Nugegoda, Sri Lanka. It works with clients in Sri Lanka and serves clients abroad remotely. Site available in English (en), Sinhala (si), Tamil (ta) and Arabic (ar); English pages below are the canonical set.
 
 ## Services
 
@@ -23,14 +23,13 @@ Evision IT (legal name: ${siteConfig.legalName}) is an IT services company based
 - [Network Infrastructure](${U}/en/services/network-infrastructure): Enterprise networking design, implementation, and ongoing management.
 - [Cybersecurity](${U}/en/services/cybersecurity): Security assessments, implementation, and ongoing monitoring.
 - [Managed IT Services](${U}/en/services/managed-it): Proactive IT management and support.
-- [Solutions](${U}/en/solutions): Overview of digital products, cloud and infrastructure, and cybersecurity solutions.
+- [All services](${U}/en/services): The nine services, grouped into build, run and protect.
 
 ## Company
 
 - [Company](${U}/en/company): About Evision IT.
-- [Case Studies](${U}/en/case-studies): Selected client projects.
-- [Blog](${U}/en/blog): Articles from the Evision IT team.
-- [Resources](${U}/en/resources): Resources & Learning Center.
+- [How we work](${U}/en/how-we-work): The process from first call to launch and support, engagement types and what every project includes.
+- [Blog](${U}/en/blog): Practical guides for small businesses, written by the Evision IT team.
 - [Privacy Policy](${U}/en/privacy)
 - [Terms of Service](${U}/en/terms)
 

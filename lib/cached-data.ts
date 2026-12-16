@@ -15,13 +15,9 @@ import { cache } from "react";
 import {
   services,
   blogPosts,
-  caseStudies,
   generalFaqs,
-  teamMembers,
   type Service,
   type BlogPost,
-  type CaseStudy,
-  type TeamMember,
 } from "./data";
 
 // ============================================
@@ -117,43 +113,7 @@ export const getRelatedBlogPosts = cache(
 );
 
 // ============================================
-// CACHED CASE STUDY FUNCTIONS
-// ============================================
-
-/**
- * Get all case studies - cached per request
- */
-export const getAllCaseStudies = cache((): CaseStudy[] => {
-  return caseStudies;
-});
-
-/**
- * Get a case study by slug - cached per request
- */
-export const getCaseStudyBySlug = cache(
-  (slug: string): CaseStudy | undefined => {
-    return caseStudies.find((c) => c.slug === slug);
-  },
-);
-
-/**
- * Get featured case studies - cached per request
- */
-export const getFeaturedCaseStudies = cache((): CaseStudy[] => {
-  return caseStudies.filter((c) => c.featured);
-});
-
-/**
- * Get case studies by category - cached per request
- */
-export const getCaseStudiesByCategory = cache(
-  (category: string): CaseStudy[] => {
-    return caseStudies.filter((c) => c.category === category);
-  },
-);
-
-// ============================================
-// CACHED FAQ & TEAM FUNCTIONS
+// CACHED FAQ FUNCTIONS
 // ============================================
 
 /**
@@ -161,13 +121,6 @@ export const getCaseStudiesByCategory = cache(
  */
 export const getAllFaqs = cache(() => {
   return generalFaqs;
-});
-
-/**
- * Get all team members - cached per request
- */
-export const getAllTeamMembers = cache((): TeamMember[] => {
-  return teamMembers;
 });
 
 // ============================================
@@ -181,7 +134,6 @@ export const getHomepageData = cache(() => {
   return {
     featuredServices: getFeaturedServices(),
     featuredPosts: getFeaturedPosts().slice(0, 3),
-    featuredCaseStudies: getFeaturedCaseStudies().slice(0, 3),
   };
 });
 
@@ -213,22 +165,10 @@ export const getBlogPageData = cache(() => {
 });
 
 /**
- * Get case studies page data - aggregated and cached
- */
-export const getCaseStudiesPageData = cache(() => {
-  return {
-    allCaseStudies: getAllCaseStudies(),
-    featuredCaseStudies: getFeaturedCaseStudies(),
-    categories: [...new Set(caseStudies.map((c) => c.category))],
-  };
-});
-
-/**
  * Get company page data - aggregated and cached
  */
 export const getCompanyPageData = cache(() => {
   return {
-    teamMembers: getAllTeamMembers(),
     faqs: getAllFaqs(),
   };
 });

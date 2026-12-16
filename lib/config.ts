@@ -59,47 +59,12 @@ export const siteConfig = {
     },
   },
 
-  /* Multi-Region Contact Information */
-  regions: {
-    lk: {
-      name: "Sri Lanka",
-      countryCode: "LK",
-      phone: "+94740178700",
-      email: "contact.evisionit@gmail.com",
-      address: "Evision IT, Mirihana, Nugegoda, 10250, Sri Lanka",
-      addressLocality: "Nugegoda",
-      postalCode: "10250",
-      timezone: "Asia/Colombo",
-      currency: "LKR",
-    },
-    ae: {
-      name: "United Arab Emirates",
-      countryCode: "AE",
-      phone: "+971 4 XXX XXXX",
-      email: "dubai@evision-it.com",
-      address: "Dubai Silicon Oasis, Dubai, UAE",
-      timezone: "Asia/Dubai",
-      currency: "AED",
-    },
-    sg: {
-      name: "Singapore",
-      countryCode: "SG",
-      phone: "+65 XXXX XXXX",
-      email: "singapore@evision-it.com",
-      address: "Singapore, SG",
-      timezone: "Asia/Singapore",
-      currency: "SGD",
-    },
-  },
-
   /* Social Links */
   links: {
     whatsapp: "https://wa.me/94740178700",
     linkedin: "https://www.linkedin.com/company/evision-it-lk",
     facebook: "https://www.facebook.com/EVisionIt1",
-    twitter: "https://x.com/evision-it",
     github: "https://github.com/Evision-IT",
-    clutch: "https://clutch.co/profile/evision-it",
   },
 
   /* Logo & Assets */
@@ -122,9 +87,8 @@ export const siteConfig = {
   navigation: {
     main: [
       { href: "/", label: "Home" },
-      { href: "/solutions", label: "Solutions" },
       { href: "/services", label: "Services" },
-      { href: "/case-studies", label: "Case Studies" },
+      { href: "/how-we-work", label: "How we work" },
       { href: "/blog", label: "Blog" },
       { href: "/company", label: "Company" },
       { href: "/contact", label: "Contact" },
@@ -158,7 +122,6 @@ export const siteConfig = {
   /* SEO Configuration */
   seo: {
     siteName: "Evision IT",
-    twitterHandle: "@evisionit",
     locale: "en_US",
     searchConsoleVerification:
       process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || "",

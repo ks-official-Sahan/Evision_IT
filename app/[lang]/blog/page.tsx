@@ -110,7 +110,8 @@ export default async function BlogPage({ params }: PageProps) {
   const blogDict = dict?.blog || {};
 
   // Get featured posts for spotlight
-  const featuredPosts = getFeaturedBlogPosts(3);
+  const strip = (p: (typeof blogPosts)[number]) => ({ ...p, content: "" });
+  const featuredPosts = getFeaturedBlogPosts(3).map(strip);
 
   // Prepare collection page schema
   const collectionItems = blogPosts.map((post) => ({
@@ -178,20 +179,12 @@ export default async function BlogPage({ params }: PageProps) {
                 "Stay updated with our latest articles on digital transformation, IT strategy, and industry trends."}
             </p>
 
-            {/* SEO-optimized sr-only description */}
-            <p className="sr-only">
-              Explore {siteConfig.name}&apos;s technology blog featuring expert
-              insights on web development, cloud computing, cybersecurity, and
-              digital transformation strategies for businesses in Sri Lanka and
-              globally. Our articles cover best practices, industry trends, and
-              practical guides to help your business thrive in the digital age.
-            </p>
           </header>
         </Container>
       </Section>
 
       {/* Main Content - Client-side search, filters, and grid */}
-      <main id="main-content">
+      <div>
         <Suspense
           fallback={
             <Section>
@@ -205,9 +198,10 @@ export default async function BlogPage({ params }: PageProps) {
             locale={locale}
             dict={dict}
             featuredPosts={featuredPosts}
+            posts={blogPosts.map(strip)}
           />
         </Suspense>
-      </main>
+      </div>
     </>
   );
 }

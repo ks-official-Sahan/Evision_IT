@@ -209,30 +209,29 @@ const nextConfig = {
 
   // SEO-friendly redirects (301 permanent for legacy routes)
   redirects: async () => [
+    // Retired routes: case studies were not real projects, resources had no content,
+    // solutions duplicated services.
+    { source: "/:lang(en|si|ta|ar)/case-studies/:path*", destination: "/:lang/how-we-work", permanent: true },
+    { source: "/:lang(en|si|ta|ar)/case-studies", destination: "/:lang/how-we-work", permanent: true },
+    { source: "/:lang(en|si|ta|ar)/resources/:path*", destination: "/:lang/blog", permanent: true },
+    { source: "/:lang(en|si|ta|ar)/resources", destination: "/:lang/blog", permanent: true },
+    { source: "/:lang(en|si|ta|ar)/solutions", destination: "/:lang/services", permanent: true },
+    { source: "/:lang(en|si|ta|ar)/blog/nextjs-15-whats-new", destination: "/:lang/blog", permanent: true },
+    { source: "/:lang(en|si|ta|ar)/blog/cybersecurity-trends-2025", destination: "/:lang/blog/cybersecurity-basics-small-business", permanent: true },
+    { source: "/case-studies/:path*", destination: "/en/how-we-work", permanent: true },
+    { source: "/case-studies", destination: "/en/how-we-work", permanent: true },
+    { source: "/resources/:path*", destination: "/en/blog", permanent: true },
+    { source: "/resources", destination: "/en/blog", permanent: true },
+    { source: "/solutions", destination: "/en/services", permanent: true },
     { source: "/services", destination: "/en/services", permanent: true },
+    { source: "/services/:slug", destination: "/en/services/:slug", permanent: true },
     { source: "/blog", destination: "/en/blog", permanent: true },
     { source: "/blog/:slug", destination: "/en/blog/:slug", permanent: true },
-    {
-      source: "/case-studies",
-      destination: "/en/case-studies",
-      permanent: true,
-    },
-    {
-      source: "/case-studies/:slug",
-      destination: "/en/case-studies/:slug",
-      permanent: true,
-    },
+    { source: "/how-we-work", destination: "/en/how-we-work", permanent: true },
     { source: "/contact", destination: "/en/contact", permanent: true },
     { source: "/company", destination: "/en/company", permanent: true },
-    { source: "/solutions", destination: "/en/solutions", permanent: true },
-    { source: "/resources", destination: "/en/resources", permanent: true },
     { source: "/privacy", destination: "/en/privacy", permanent: true },
     { source: "/terms", destination: "/en/terms", permanent: true },
-    {
-      source: "/services/:slug",
-      destination: "/en/services/:slug",
-      permanent: true,
-    },
   ],
 };
 

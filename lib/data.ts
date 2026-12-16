@@ -1,3 +1,8 @@
+import ecommerceBody from "@/content/blog/ecommerce-conversion-optimization";
+import cloudBody from "@/content/blog/cloud-migration-checklist";
+import securityBody from "@/content/blog/cybersecurity-basics-small-business";
+import seoBody from "@/content/blog/seo-for-sri-lankan-businesses";
+import choosingBody from "@/content/blog/choosing-a-web-development-company";
 // ============================================
 // SERVICES DATA
 // ============================================
@@ -139,7 +144,7 @@ export const services: Service[] = [
       {
         question: "How much does an app cost?",
         answer:
-          "Apps range from $15,000 for simple apps to $100,000+ for complex enterprise solutions. We provide detailed quotes after discovery.",
+          "It depends on the screens, features and integrations. We give a fixed written quote after a short discovery call, before any work starts.",
       },
     ],
     relatedServices: ["web-development", "ui-ux-design", "cloud-solutions"],
@@ -164,7 +169,7 @@ export const services: Service[] = [
       "Analytics and reporting",
     ],
     benefits: [
-      "24/7 sales capability",
+      "Sell around the clock",
       "Expanded market reach",
       "Reduced operational costs",
       "Data-driven insights",
@@ -274,7 +279,7 @@ export const services: Service[] = [
       "Cost optimization",
       "Auto-scaling configuration",
       "Disaster recovery",
-      "24/7 monitoring",
+      "Uptime and cost monitoring",
     ],
     benefits: [
       "Reduced infrastructure costs",
@@ -329,7 +334,7 @@ export const services: Service[] = [
     shortTitle: "Security",
     description:
       "Comprehensive security solutions including assessments, implementation, and ongoing monitoring to protect your business.",
-    excerpt: "Security assessments, implementation, and 24/7 monitoring.",
+    excerpt: "Security assessments, hardening and ongoing monitoring.",
     icon: "Shield",
     category: "security",
     features: [
@@ -338,7 +343,7 @@ export const services: Service[] = [
       "Compliance consulting",
       "Incident response",
       "Security awareness training",
-      "24/7 security monitoring",
+      "Security monitoring and alerts",
     ],
     benefits: [
       "Reduced risk",
@@ -370,7 +375,7 @@ export const services: Service[] = [
     icon: "Settings",
     category: "managed",
     features: [
-      "24/7 monitoring and alerting",
+      "Monitoring and alerting",
       "Help desk support",
       "Patch management",
       "Backup and recovery",
@@ -436,96 +441,90 @@ export interface BlogPost {
   publishedAt: string;
   updatedAt?: string;
   readingTime: number;
+  /** Meta description for search results; falls back to the excerpt. */
+  description?: string;
   featured?: boolean;
 }
 
+function readingMinutes(text: string) {
+  return Math.max(1, Math.round(text.split(/\s+/).length / 200));
+}
+
+// Posts are credited to the company, not to individual staff.
+const EVISION_AUTHOR = {
+  name: "Evision IT",
+  avatar: "/logo/square/logo_dark.png",
+  role: "Evision IT (PVT) Ltd., Nugegoda",
+};
+
 export const blogPosts: BlogPost[] = [
   {
-    slug: "nextjs-15-whats-new",
-    title: "What's New in Next.js 15: A Developer's Guide",
-    excerpt:
-      "Explore the latest features in Next.js 15, including improved caching, React 19 support, and new developer tools.",
-    content: "Full article content here...",
-    image: "/images/blog/nextjs-15.jpg",
-    category: "Development",
-    tags: ["Next.js", "React", "Web Development"],
-    author: {
-      name: "Alex Chen",
-      avatar: "/images/team/alex.jpg",
-      role: "Lead Developer",
-    },
-    publishedAt: "2025-01-15",
-    readingTime: 8,
-    featured: true,
-  },
-  {
     slug: "ecommerce-conversion-optimization",
-    title: "10 E-commerce Optimization Strategies That Actually Work",
-    excerpt:
-      "Data-backed strategies to improve your online store's conversion rate and increase revenue.",
-    content: "Full article content here...",
-    image: "/images/blog/ecommerce-optimization.jpg",
+    title: "Ecommerce Conversion Optimization: A Small Store Checklist",
+    excerpt: "A step-by-step checklist for finding where shoppers give up on your online store and fixing it.",
+    description: "A practical checklist to turn more visitors into orders: product pages, shorter checkout, local payment and delivery options, page speed and trust signals.",
+    content: ecommerceBody,
+    image: "/og-image.png",
     category: "E-commerce",
-    tags: ["E-commerce", "Conversion", "Marketing"],
-    author: {
-      name: "Sarah Miller",
-      avatar: "/images/team/sarah.jpg",
-      role: "Marketing Director",
-    },
-    publishedAt: "2025-01-10",
-    readingTime: 6,
+    tags: ["conversion rate", "checkout", "product pages", "page speed", "online store"],
+    author: EVISION_AUTHOR,
+    publishedAt: "2026-12-16",
+    readingTime: readingMinutes(ecommerceBody),
     featured: true,
   },
   {
     slug: "cloud-migration-checklist",
-    title: "The Complete Cloud Migration Checklist for SMBs",
-    excerpt:
-      "Everything you need to plan and execute a successful cloud migration without disrupting your business.",
-    content: "Full article content here...",
-    image: "/images/blog/cloud-migration.jpg",
-    category: "Infrastructure",
-    tags: ["Cloud", "AWS", "Migration"],
-    author: {
-      name: "David Kumar",
-      avatar: "/images/team/david.jpg",
-      role: "Cloud Architect",
-    },
-    publishedAt: "2025-01-05",
-    readingTime: 10,
+    title: "Cloud Migration Checklist for Small Businesses",
+    excerpt: "A plain checklist for moving a small business to the cloud without surprise bills or lost data.",
+    description: "What to inventory, which systems to move or keep, costs to watch, backups and a phased cutover plan for a small business moving to the cloud.",
+    content: cloudBody,
+    image: "/og-image.png",
+    category: "Cloud",
+    tags: ["cloud migration", "backups", "cloud costs", "small business IT", "data protection"],
+    author: EVISION_AUTHOR,
+    publishedAt: "2026-12-16",
+    readingTime: readingMinutes(cloudBody),
   },
   {
-    slug: "cybersecurity-trends-2025",
-    title: "Cybersecurity Trends Every Business Should Know in 2025",
-    excerpt:
-      "Stay ahead of emerging threats with our analysis of the top cybersecurity trends and how to prepare.",
-    content: "Full article content here...",
-    image: "/images/blog/cybersecurity-2025.jpg",
+    slug: "cybersecurity-basics-small-business",
+    title: "Cybersecurity Basics for Small Businesses in Sri Lanka",
+    excerpt: "Five security basics a small Sri Lankan business can finish this month, and how to prepare for the Personal Data Protection Act.",
+    description: "A four-week plan: MFA, tested backups, updates, phishing awareness and removing leavers' access, plus what the Personal Data Protection Act asks of you.",
+    content: securityBody,
+    image: "/og-image.png",
     category: "Security",
-    tags: ["Security", "Cybersecurity", "Trends"],
-    author: {
-      name: "Maya Jayawardena",
-      avatar: "/images/team/maya.jpg",
-      role: "Security Consultant",
-    },
-    publishedAt: "2024-12-28",
-    readingTime: 7,
+    tags: ["cybersecurity", "MFA", "backups", "phishing", "PDPA Sri Lanka"],
+    author: EVISION_AUTHOR,
+    publishedAt: "2026-12-16",
+    readingTime: readingMinutes(securityBody),
+    featured: true,
   },
   {
     slug: "seo-for-sri-lankan-businesses",
-    title: "SEO Strategies for Sri Lankan Businesses Going Global",
-    excerpt:
-      "How local businesses can leverage SEO to expand their reach beyond borders while maintaining local relevance.",
-    content: "Full article content here...",
-    image: "/images/blog/seo-global.jpg",
+    title: "SEO for Sri Lankan Businesses: Where to Start",
+    excerpt: "Where a Sri Lankan business should start with SEO, from Google Business Profile to measuring results in Search Console.",
+    description: "Start with Google Business Profile, page basics and helpful content in English, Sinhala or Tamil, then track progress in Google Search Console.",
+    content: seoBody,
+    image: "/og-image.png",
     category: "Marketing",
-    tags: ["SEO", "Marketing", "Sri Lanka"],
-    author: {
-      name: "Sarah Miller",
-      avatar: "/images/team/sarah.jpg",
-      role: "Marketing Director",
-    },
-    publishedAt: "2024-12-20",
-    readingTime: 5,
+    tags: ["SEO", "local SEO", "Google Business Profile", "Search Console", "multilingual"],
+    author: EVISION_AUTHOR,
+    publishedAt: "2026-12-16",
+    readingTime: readingMinutes(seoBody),
+  },
+  {
+    slug: "choosing-a-web-development-company",
+    title: "How to Choose a Web Development Company in Sri Lanka",
+    excerpt: "What to ask, what a good quote should contain, and how to keep ownership of your domain, code and accounts.",
+    description: "Questions to ask, what a good quote includes, who should own your domain, code and accounts, and the red flags to watch for before you sign.",
+    content: choosingBody,
+    image: "/og-image.png",
+    category: "Web Development",
+    tags: ["web development", "hiring a developer", "website quote", "domain ownership", "Sri Lanka"],
+    author: EVISION_AUTHOR,
+    publishedAt: "2026-12-16",
+    readingTime: readingMinutes(choosingBody),
+    featured: true,
   },
 ];
 
@@ -575,163 +574,6 @@ export function getFeaturedBlogPosts(limit = 3): BlogPost[] {
 }
 
 // ============================================
-// CASE STUDIES DATA
-// ============================================
-
-export interface CaseStudy {
-  slug: string;
-  title: string;
-  client: string;
-  excerpt: string;
-  content: string;
-  image: string;
-  category: string;
-  services: string[];
-  results: { metric: string; value: string; description: string }[];
-  testimonial?: {
-    quote: string;
-    author: string;
-    role: string;
-  };
-  publishedAt: string;
-  featured?: boolean;
-}
-
-export const caseStudies: CaseStudy[] = [
-  {
-    slug: "fashionlk-ecommerce-transformation",
-    title: "FashionLK: 340% Revenue Growth Through E-commerce Redesign",
-    client: "FashionLK",
-    excerpt:
-      "How we transformed a struggling online store into a high-converting e-commerce platform.",
-    content: "Full case study content here...",
-    image: "/images/case-studies/fashionlk.jpg",
-    category: "E-commerce",
-    services: ["e-commerce", "ui-ux-design", "digital-marketing"],
-    results: [
-      {
-        metric: "Revenue",
-        value: "+340%",
-        description: "Year-over-year growth",
-      },
-      { metric: "Conversion", value: "4.2%", description: "Up from 1.1%" },
-      { metric: "AOV", value: "+65%", description: "Average order value" },
-    ],
-    testimonial: {
-      quote:
-        "Evision didn't just build us a website—they built us a revenue machine. The results speak for themselves.",
-      author: "Nimal Perera",
-      role: "CEO, FashionLK",
-    },
-    publishedAt: "2025-01-01",
-    featured: true,
-  },
-  {
-    slug: "lankalogistics-digital-transformation",
-    title: "LankaLogistics: Digitizing a Traditional Freight Company",
-    client: "LankaLogistics",
-    excerpt:
-      "Complete digital transformation including a customer portal, tracking system, and mobile app.",
-    content: "Full case study content here...",
-    image: "/images/case-studies/lankalogistics.jpg",
-    category: "Digital Transformation",
-    services: ["web-development", "mobile-apps", "cloud-solutions"],
-    results: [
-      {
-        metric: "Efficiency",
-        value: "+45%",
-        description: "Operational efficiency",
-      },
-      {
-        metric: "Support",
-        value: "-60%",
-        description: "Customer support tickets",
-      },
-      { metric: "NPS", value: "72", description: "Up from 34" },
-    ],
-    publishedAt: "2024-11-15",
-    featured: true,
-  },
-  {
-    slug: "meditech-hipaa-compliance",
-    title: "MediTech: Achieving HIPAA Compliance in Record Time",
-    client: "MediTech Solutions",
-    excerpt:
-      "How we helped a healthcare startup become fully HIPAA compliant in just 8 weeks.",
-    content: "Full case study content here...",
-    image: "/images/case-studies/meditech.jpg",
-    category: "Security",
-    services: ["cybersecurity", "cloud-solutions", "managed-it"],
-    results: [
-      {
-        metric: "Timeline",
-        value: "8 weeks",
-        description: "To full compliance",
-      },
-      { metric: "Audit", value: "100%", description: "First-time audit pass" },
-      { metric: "Cost", value: "-40%", description: "vs. industry average" },
-    ],
-    publishedAt: "2024-10-20",
-  },
-  {
-    slug: "ceylon-hotels-booking-platform",
-    title: "Ceylon Hotels: Custom Booking Platform Driving Direct Sales",
-    client: "Ceylon Hotels Group",
-    excerpt:
-      "Reducing OTA dependency by building a high-converting direct booking platform.",
-    content: "Full case study content here...",
-    image: "/images/case-studies/ceylon-hotels.jpg",
-    category: "Web Development",
-    services: ["web-development", "e-commerce", "digital-marketing"],
-    results: [
-      { metric: "Direct", value: "+180%", description: "Direct bookings" },
-      { metric: "Commission", value: "-$2.4M", description: "Saved annually" },
-      { metric: "Mobile", value: "68%", description: "Mobile bookings" },
-    ],
-    publishedAt: "2024-09-10",
-  },
-];
-
-export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
-  return caseStudies.find((c) => c.slug === slug);
-}
-
-export function getFeaturedCaseStudies(): CaseStudy[] {
-  return caseStudies.filter((c) => c.featured);
-}
-
-export function getCaseStudiesByCategory(category: string): CaseStudy[] {
-  return caseStudies.filter((c) => c.category === category);
-}
-
-export function getRelatedCaseStudies(
-  currentSlug: string,
-  limit = 3,
-): CaseStudy[] {
-  const current = getCaseStudyBySlug(currentSlug);
-  if (!current) return [];
-
-  // First, try to find case studies in the same category
-  const sameCategoryStudies = caseStudies.filter(
-    (c) => c.slug !== currentSlug && c.category === current.category,
-  );
-
-  // If not enough, add studies with overlapping services
-  if (sameCategoryStudies.length >= limit) {
-    return sameCategoryStudies.slice(0, limit);
-  }
-
-  const overlappingServices = caseStudies.filter(
-    (c) =>
-      c.slug !== currentSlug &&
-      c.category !== current.category &&
-      c.services.some((s) => current.services.includes(s)),
-  );
-
-  return [...sameCategoryStudies, ...overlappingServices].slice(0, limit);
-}
-
-// ============================================
 // FAQ DATA
 // ============================================
 
@@ -755,7 +597,7 @@ export const generalFaqs: FAQ[] = [
   {
     question: "Do you offer ongoing support?",
     answer:
-      "Yes. Maintenance packages include updates, security patches, monitoring, and technical support (up to 24/7).",
+      "Yes. Maintenance plans cover updates, security patches, monitoring and technical support.",
   },
   {
     question: "When will I see SEO results?",
@@ -771,48 +613,5 @@ export const generalFaqs: FAQ[] = [
     question: "Can you host my website?",
     answer:
       "Yes. Managed hosting on AWS, Google Cloud, or Azure—including scaling, backups, and monitoring.",
-  },
-];
-
-// ============================================
-// TEAM DATA
-// ============================================
-
-export interface TeamMember {
-  name: string;
-  role: string;
-  avatar: string;
-  bio: string;
-  linkedin?: string;
-}
-
-export const teamMembers: TeamMember[] = [
-  {
-    name: "Rajitha Fernando",
-    role: "Founder & CEO",
-    avatar: "/images/team/rajitha.jpg",
-    bio: "15+ years in tech leadership. Previously at WSO2 and IFS.",
-    linkedin: "https://linkedin.com/in/rajithafernando",
-  },
-  {
-    name: "Alex Chen",
-    role: "Lead Developer",
-    avatar: "/images/team/alex.jpg",
-    bio: "Full-stack expert specializing in React and Node.js ecosystems.",
-    linkedin: "https://linkedin.com/in/alexchen",
-  },
-  {
-    name: "Sarah Miller",
-    role: "Marketing Director",
-    avatar: "/images/team/sarah.jpg",
-    bio: "Data-driven marketer with expertise in SEO and growth strategies.",
-    linkedin: "https://linkedin.com/in/sarahmiller",
-  },
-  {
-    name: "David Kumar",
-    role: "Cloud Architect",
-    avatar: "/images/team/david.jpg",
-    bio: "AWS certified architect with experience in enterprise migrations.",
-    linkedin: "https://linkedin.com/in/davidkumar",
   },
 ];

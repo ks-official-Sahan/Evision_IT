@@ -99,7 +99,7 @@ export function ContactForm({ locale }: ContactFormProps) {
           </h3>
           <p className="text-muted-foreground mb-8 max-w-xs text-balance">
             Thanks for starting the conversation. Our team is reviewing your
-            details and will get back to you within 24 hours.
+            details and will reply as soon as we can.
           </p>
           <Button
             variant="outline"

@@ -14,11 +14,10 @@ import ThemeSwitcher from "@/components/layout/theme-switcher";
 
 type NavLabels = Record<string, string>;
 
-// Five destinations; Contact lives in the action pill (Hick's law).
+// Four destinations; Contact lives in the action pill (Hick's law).
 const NAV = [
   { href: "/services", key: "services" },
-  { href: "/solutions", key: "solutions" },
-  { href: "/case-studies", key: "caseStudies" },
+  { href: "/how-we-work", key: "howWeWork" },
   { href: "/company", key: "company" },
   { href: "/blog", key: "blog" },
 ] as const;

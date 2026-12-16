@@ -8,7 +8,6 @@ import {
   organizationSchema,
   websiteSchema,
   localBusinessSchema,
-  entityAuthoritySchema,
 } from "@/lib/json-ld";
 import {
   siteConfig,
@@ -75,7 +74,6 @@ export async function generateMetadata({
       title: `${siteConfig.name} — ${siteConfig.tagline}`,
       description: siteConfig.description,
       images: [siteConfig.ogImage],
-      creator: "@evisionit",
     },
     robots: {
       index: true,
@@ -144,7 +142,6 @@ export default async function LocaleLayout({
       <JsonLd data={organizationSchema(locale)} />
       <JsonLd data={websiteSchema()} />
       <JsonLd data={localBusinessSchema()} />
-      <JsonLd data={entityAuthoritySchema()} />
 
       {/* Alternate language links are handled by generateMetadata in layout head */}
 

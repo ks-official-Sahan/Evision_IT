@@ -3,31 +3,28 @@ import { Logo } from "@/components/brand/logo";
 import { cacheLife } from "next/cache";
 import { Container } from "@/components/ui/container";
 import { siteConfig, DEFAULT_LOCALE, type Locale } from "@/lib/config";
-import { Linkedin, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import { Linkedin, Facebook, Github, Mail, Phone, MapPin } from "lucide-react";
 
 interface SiteFooterProps {
   locale?: Locale;
 }
 
 const getFooterLinks = (locale: Locale) => ({
-  solutions: [
-    { label: "Digital Products", href: `/${locale}/solutions#digital` },
-    { label: "Infrastructure", href: `/${locale}/solutions#infrastructure` },
-    { label: "Security", href: `/${locale}/solutions#security` },
-    { label: "Managed IT", href: `/${locale}/solutions#managed` },
-  ],
-  services: [
+  build: [
     { label: "Web Development", href: `/${locale}/services/web-development` },
     { label: "Mobile Apps", href: `/${locale}/services/mobile-apps` },
     { label: "E-commerce", href: `/${locale}/services/e-commerce` },
-    {
-      label: "Digital Marketing",
-      href: `/${locale}/services/digital-marketing`,
-    },
+    { label: "Digital Marketing", href: `/${locale}/services/digital-marketing` },
+  ],
+  run: [
+    { label: "Cloud Solutions", href: `/${locale}/services/cloud-solutions` },
+    { label: "Network Infrastructure", href: `/${locale}/services/network-infrastructure` },
+    { label: "Cybersecurity", href: `/${locale}/services/cybersecurity` },
+    { label: "Managed IT", href: `/${locale}/services/managed-it` },
   ],
   company: [
     { label: "About Us", href: `/${locale}/company` },
-    { label: "Case Studies", href: `/${locale}/case-studies` },
+    { label: "How We Work", href: `/${locale}/how-we-work` },
     { label: "Blog", href: `/${locale}/blog` },
     { label: "Contact", href: `/${locale}/contact` },
   ],
@@ -49,9 +46,9 @@ const socialLinks = [
     label: "Facebook",
   },
   {
-    icon: Twitter,
-    href: siteConfig.links.twitter,
-    label: "Twitter",
+    icon: Github,
+    href: siteConfig.links.github,
+    label: "GitHub",
   },
 ];
 
@@ -111,9 +108,9 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
 
             {/* Links Columns */}
             <div>
-              <h3 className="font-display text-sm font-semibold text-foreground">Solutions</h3>
+              <h3 className="font-display text-sm font-semibold text-foreground">Build</h3>
               <ul className="mt-3">
-                {footerLinks.solutions.map((link) => (
+                {footerLinks.build.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -127,9 +124,9 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             </div>
 
             <div>
-              <h3 className="font-display text-sm font-semibold text-foreground">Services</h3>
+              <h3 className="font-display text-sm font-semibold text-foreground">Run &amp; protect</h3>
               <ul className="mt-3">
-                {footerLinks.services.map((link) => (
+                {footerLinks.run.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}

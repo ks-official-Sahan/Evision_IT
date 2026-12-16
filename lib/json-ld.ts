@@ -10,20 +10,13 @@
  */
 
 import { siteConfig, type Locale } from "./config";
-import type { Service, BlogPost, CaseStudy } from "./data";
+import type { Service, BlogPost } from "./data";
 
 // ============================================
 // CORE ORGANIZATION SCHEMAS
 // ============================================
 
 export function organizationSchema(locale: Locale = "en") {
-  const locationMap: Record<Locale, string> = {
-    en: "Global",
-    si: "Sri Lanka",
-    ta: "South India",
-    ar: "UAE",
-  };
-
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -54,8 +47,8 @@ export function organizationSchema(locale: Locale = "en") {
         "@type": "ContactPoint",
         telephone: siteConfig.contact.phone,
         contactType: "customer service",
-        availableLanguage: ["English", "Sinhala", "Tamil", "Arabic"],
-        areaServed: locationMap[locale],
+        availableLanguage: ["English", "Sinhala"],
+        areaServed: "LK",
       },
       {
         "@type": "ContactPoint",
@@ -80,7 +73,6 @@ export function organizationSchema(locale: Locale = "en") {
     sameAs: [
       siteConfig.links.linkedin,
       siteConfig.links.facebook,
-      siteConfig.links.twitter,
       siteConfig.links.github,
     ],
     knowsAbout: [
@@ -94,12 +86,8 @@ export function organizationSchema(locale: Locale = "en") {
       "SEO Optimization",
       "UI/UX Design",
     ],
-    areaServed: [
-      { "@type": "Country", name: "Sri Lanka" },
-      { "@type": "Country", name: "United Arab Emirates" },
-      { "@type": "Country", name: "Singapore" },
-      { "@type": "Country", name: "India" },
-    ],
+    // Based in Sri Lanka; clients abroad are served remotely.
+    areaServed: [{ "@type": "Country", name: "Sri Lanka" }],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "IT Services",
@@ -171,8 +159,6 @@ export function localBusinessSchema() {
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
     priceRange: "$$",
-    currenciesAccepted: "LKR, USD, AED",
-    paymentAccepted: ["Cash", "Credit Card", "Bank Transfer"],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Evision IT, Mirihana",
@@ -195,12 +181,6 @@ export function localBusinessSchema() {
         opens: "09:00",
         closes: "18:00",
       },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "09:00",
-        closes: "14:00",
-      },
     ],
     areaServed: [
       { "@type": "City", name: "Colombo" },
@@ -210,7 +190,7 @@ export function localBusinessSchema() {
     sameAs: [
       siteConfig.links.linkedin,
       siteConfig.links.facebook,
-      siteConfig.links.twitter,
+      siteConfig.links.github,
     ],
   };
 }
@@ -295,11 +275,7 @@ export function articleSchema(post: BlogPost, locale: Locale = "en") {
     },
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      url: `${siteConfig.url}/team/${post.author.name.toLowerCase().replace(/\s+/g, "-")}`,
-    },
+    author: { "@id": `${siteConfig.url}/#organization` },
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
@@ -327,265 +303,6 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
         "@type": "Answer",
         text: faq.answer,
       },
-    })),
-  };
-}
-
-// ============================================
-// ANSWER ENGINE SCHEMA (AEO - Zero-Click Optimization)
-// ============================================
-
-export function answerEngineSchema(
-  serviceName: string,
-  answers: {
-    question: string;
-    answer: string;
-    answerType: "direct" | "list" | "table";
-  }[],
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": `${siteConfig.url}/#faq-${serviceName.toLowerCase().replace(/\s+/g, "-")}`,
-    name: `Frequently Asked Questions about ${serviceName}`,
-    description: `Expert answers about ${serviceName} from ${siteConfig.name}`,
-    mainEntity: answers.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-        encodingFormat: item.answerType === "list" ? "text/html" : "text/plain",
-      },
-    })),
-  };
-}
-
-// ============================================
-// ENTITY AUTHORITY SCHEMA (GEO - Generative Engine Optimization)
-// ============================================
-
-export function entityAuthoritySchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${siteConfig.url}/#authority`,
-    name: siteConfig.name,
-    description: `${siteConfig.name} - Leading IT solutions provider in Sri Lanka specializing in web development, mobile apps, e-commerce, and digital marketing.`,
-    expertise: [
-      "Web Development",
-      "Mobile Application Development",
-      "E-commerce Solutions",
-      "Digital Marketing",
-      "Cloud Migration",
-      "Cybersecurity",
-      "IT Infrastructure Management",
-      "SEO & Search Optimization",
-    ],
-    award: [
-      {
-        "@type": "Award",
-        name: "Top IT Solution Provider - Sri Lanka 2024",
-      },
-    ],
-    memberOf: [
-      {
-        "@type": "Organization",
-        name: "Sri Lanka Association of Software and Service Companies",
-      },
-    ],
-    hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Google Cloud Partner",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Microsoft Partner Network",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "AWS Partner",
-      },
-    ],
-    knowsAbout: [
-      "Next.js",
-      "React",
-      "Node.js",
-      "TypeScript",
-      "MongoDB",
-      "PostgreSQL",
-      "AWS",
-      "Google Cloud Platform",
-      "Microsoft Azure",
-      "WordPress",
-      "Shopify",
-      "WooCommerce",
-    ],
-  };
-}
-
-// ============================================
-// CASE STUDY SCHEMA
-// ============================================
-
-export function caseStudySchema(caseStudy: CaseStudy, locale: Locale = "en") {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": `${siteConfig.url}/${locale}/case-studies/${caseStudy.slug}#article`,
-    headline: caseStudy.title,
-    description: caseStudy.excerpt,
-    articleSection: "Case Study",
-    image: {
-      "@type": "ImageObject",
-      url: caseStudy.image,
-      width: 1200,
-      height: 630,
-    },
-    author: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    publisher: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${siteConfig.url}/${locale}/case-studies/${caseStudy.slug}`,
-    },
-    inLanguage: locale,
-    about: {
-      "@type": "Thing",
-      name: caseStudy.client || "Client Project",
-    },
-  };
-}
-
-// ============================================
-// IMAGE OBJECT SCHEMA (for asset indexing)
-// ============================================
-
-export function imageSchema(
-  imageUrl: string,
-  caption: string,
-  options?: {
-    width?: number;
-    height?: number;
-    alt?: string;
-    license?: string;
-    contentLocation?: string;
-  },
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ImageObject",
-    url: imageUrl.startsWith("http")
-      ? imageUrl
-      : `${siteConfig.url}${imageUrl}`,
-    contentUrl: imageUrl.startsWith("http")
-      ? imageUrl
-      : `${siteConfig.url}${imageUrl}`,
-    caption: caption,
-    name: options?.alt || caption,
-    width: options?.width,
-    height: options?.height,
-    license: options?.license || `${siteConfig.url}/terms`,
-    acquireLicensePage: `${siteConfig.url}/contact`,
-    creditText: siteConfig.name,
-    creator: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    copyrightHolder: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    contentLocation: options?.contentLocation
-      ? { "@type": "Place", name: options.contentLocation }
-      : undefined,
-  };
-}
-
-// ============================================
-// PERSON SCHEMA (for E-E-A-T signals)
-// ============================================
-
-export function personSchema(person: {
-  name: string;
-  role: string;
-  description?: string;
-  image?: string;
-  expertise?: string[];
-  sameAs?: string[];
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: person.name,
-    jobTitle: person.role,
-    description: person.description,
-    image: person.image,
-    worksFor: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    knowsAbout: person.expertise || [],
-    sameAs: person.sameAs || [],
-  };
-}
-
-// ============================================
-// SOFTWARE APPLICATION SCHEMA
-// ============================================
-
-export function softwareApplicationSchema(app: {
-  name: string;
-  description: string;
-  screenshot?: string;
-  operatingSystem?: string;
-  applicationCategory?: string;
-  offers?: { price: string; priceCurrency: string };
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: app.name,
-    description: app.description,
-    screenshot: app.screenshot,
-    operatingSystem: app.operatingSystem || "Web",
-    applicationCategory: app.applicationCategory || "BusinessApplication",
-    offers: app.offers
-      ? {
-          "@type": "Offer",
-          price: app.offers.price,
-          priceCurrency: app.offers.priceCurrency,
-        }
-      : undefined,
-    author: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-  };
-}
-
-// ============================================
-// HOWTO SCHEMA (for guides and tutorials)
-// ============================================
-
-export function howToSchema(howTo: {
-  name: string;
-  description: string;
-  steps: { name: string; text: string; image?: string }[];
-  totalTime?: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: howTo.name,
-    description: howTo.description,
-    totalTime: howTo.totalTime,
-    step: howTo.steps.map((step, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      name: step.name,
-      text: step.text,
-      image: step.image,
     })),
   };
 }
@@ -638,29 +355,3 @@ export function contactPageSchema(locale: Locale = "en") {
   };
 }
 
-// ============================================
-// WEB PAGE SCHEMA (generic)
-// ============================================
-
-export function webPageSchema(
-  title: string,
-  description: string,
-  url: string,
-  locale: Locale = "en",
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${url}#webpage`,
-    name: title,
-    description: description,
-    url: url,
-    isPartOf: {
-      "@id": `${siteConfig.url}/#website`,
-    },
-    about: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    inLanguage: locale,
-  };
-}

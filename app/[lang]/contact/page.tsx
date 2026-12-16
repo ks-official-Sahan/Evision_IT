@@ -105,17 +105,6 @@ export default async function ContactPage({ params }: PageProps) {
       <JsonLd data={contactPageSchema(locale)} />
 
       {/* SEO-optimized screen reader content */}
-      <div className="sr-only">
-        <h1>Contact Evision IT - IT Services Company in Sri Lanka</h1>
-        <p>
-          Get in touch with Evision IT, Sri Lanka&apos;s leading IT services
-          company based in Nugegoda. We offer web development, mobile app
-          development, e-commerce solutions, digital marketing, cloud services,
-          and cybersecurity. Email: {siteConfig.contact.email}. Phone:{" "}
-          {siteConfig.contact.phone}. Address: {siteConfig.contact.address}.
-          Request a free consultation for your next project.
-        </p>
-      </div>
 
       {/* Hero Section */}
       <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">

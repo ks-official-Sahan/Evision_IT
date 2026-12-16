@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { type Locale, SUPPORTED_LOCALES, siteConfig } from "@/lib/config";
+import { type Locale, siteConfig } from "@/lib/config";
 import { getValidLocale } from "@/lib/i18n/get-dict";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
@@ -22,9 +22,9 @@ import {
   Twitter,
   Linkedin,
   Link2,
-  BookOpen,
 } from "lucide-react";
 import { ReadingProgress } from "./reading-progress";
+import { Markdown } from "@/lib/markdown";
 
 interface BlogPageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -54,7 +54,7 @@ export async function generateMetadata({
 
   return {
     title: post.title,
-    description: post.excerpt,
+    description: post.description ?? post.excerpt,
     keywords: [post.category, ...(post.tags || []), "blog", "article"],
     openGraph: {
       title: `${post.title} | ${siteConfig.name}`,
@@ -90,14 +90,13 @@ export async function generateMetadata({
       description: post.excerpt,
       images: [post.image],
     },
+    // Articles are English-only: every locale path points at the /en copy.
     alternates: {
-      canonical: url,
-      languages: Object.fromEntries(
-        SUPPORTED_LOCALES.map((l) => [
-          l,
-          `${siteConfig.url}/${l}/blog/${post.slug}`,
-        ]),
-      ),
+      canonical: `${siteConfig.url}/en/blog/${post.slug}`,
+      languages: {
+        en: `${siteConfig.url}/en/blog/${post.slug}`,
+        "x-default": `${siteConfig.url}/en/blog/${post.slug}`,
+      },
     },
     robots: {
       index: true,
@@ -159,13 +158,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
       />
 
       {/* Main Content Area */}
-      <main id="main-content" aria-labelledby="article-heading">
+      <div>
         <Section className="py-12 md:py-16">
           <Container size="sm">
-            {/* Screen reader only context */}
-            <span className="sr-only" id="article-heading">
-              {post.title} - {post.category} article by {post.author.name}
-            </span>
             <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
               {/* Main Content */}
               <article className="min-w-0">
@@ -185,21 +180,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
                     </div>
                   )}
 
-                  {/* Content - In production, render MDX or HTML content */}
-                  <div className="space-y-6">
-                    <p className="text-lg leading-relaxed">{post.content}</p>
-
-                    <div className="not-prose bg-muted/50 rounded-xl p-6 border border-border/50">
-                      <div className="flex items-center gap-2 mb-2 text-accent">
-                        <BookOpen className="h-5 w-5" />
-                        <span className="font-semibold">Note</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        This is a placeholder article. In production, render
-                        full MDX or HTML content here with proper formatting,
-                        code blocks, and embeds.
-                      </p>
-                    </div>
+                  <div className="article-body">
+                    <Markdown source={post.content} />
                   </div>
 
                   {/* Author Box */}
@@ -233,8 +215,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
                           {post.author.role}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          A passionate technology expert sharing insights on
-                          digital transformation and IT strategy.
+                          Practical guides for small businesses, written by the
+                          team that builds and runs websites, apps and IT
+                          systems at Evision IT.
                         </p>
                       </div>
                     </div>
@@ -325,7 +308,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
             </div>
           </Container>
         </Section>
-      </main>
+      </div>
 
       {/* Related Articles - Additional reading suggestions */}
       {relatedPosts.length > 0 && (
@@ -340,11 +323,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
             >
               Related Articles
             </h2>
-            {/* SEO: Related content helps with internal linking and topic authority */}
-            <p className="sr-only">
-              Explore more articles related to {post.category} and similar
-              topics covered in this blog post.
-            </p>
             <div className="grid gap-6 md:grid-cols-3">
               {relatedPosts.map((relatedPost) => {
                 const relatedReadTime = Math.ceil(
@@ -398,12 +376,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
             Subscribe to our newsletter for the latest insights, tips, and
             industry news delivered to your inbox.
-          </p>
-          {/* SEO: Newsletter subscription improves user engagement metrics */}
-          <p className="sr-only">
-            Join thousands of professionals receiving weekly updates on
-            technology trends, digital transformation strategies, and business
-            growth insights from {siteConfig.name}.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
             <input

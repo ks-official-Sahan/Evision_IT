@@ -73,25 +73,11 @@ export default function CompanyClient({ locale, dict }: CompanyClientProps) {
   return (
     <>
       {/* Sr-only SEO content */}
-      <div className="sr-only">
-        <h1>About Evision IT - IT Services Company in Sri Lanka</h1>
-        <p>
-          Evision IT is a leading IT services and digital transformation company
-          based in Nugegoda, Sri Lanka. We provide web development, mobile app
-          development, e-commerce solutions, digital marketing, cloud services,
-          and cybersecurity solutions for businesses in Sri Lanka and globally.
-          With over 100 projects delivered and 30+ active clients, we are
-          committed to innovation, excellence, and building trust through
-          technology.
-        </p>
-      </div>
 
       {/* Hero Section */}
       <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">
         {/* Background decorative elements */}
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-accent/10 via-background to-background" />
-        <div className="absolute top-20 right-0 -mr-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute bottom-0 left-0 -ml-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl opacity-20 animate-pulse delay-1000" />
 
         <Container>
           <motion.div
@@ -132,9 +118,10 @@ export default function CompanyClient({ locale, dict }: CompanyClientProps) {
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground text-pretty max-w-2xl mx-auto leading-relaxed">
-                Transforming businesses through innovative technology solutions.
-                We combine technical expertise with a passion for excellence to
-                deliver digital products that drive growth.
+                Evision IT is a registered IT company in Nugegoda, Sri Lanka,
+                founded in 2020. We build websites, apps and online stores, and
+                set up and look after cloud, networks and security for small and
+                mid-size businesses.
               </p>
             </motion.div>
 
@@ -273,11 +260,10 @@ export default function CompanyClient({ locale, dict }: CompanyClientProps) {
                 Why Evision IT
               </Badge>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
-                Your Trusted Technology Partner
+                What working with us looks like
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                We combine deep technical expertise with a commitment to your
-                success.
+                Four things you can expect on every project.
               </p>
             </motion.div>
 
@@ -286,23 +272,23 @@ export default function CompanyClient({ locale, dict }: CompanyClientProps) {
                 {[
                   {
                     icon: Globe,
-                    title: "Global Reach",
-                    desc: "Serving clients across Sri Lanka, UAE, and beyond",
+                    title: "Local and remote",
+                    desc: "Based in Nugegoda. We work with clients in Sri Lanka and abroad.",
                   },
                   {
                     icon: Shield,
-                    title: "Security First",
-                    desc: "Enterprise-grade security in every solution",
+                    title: "Security by default",
+                    desc: "Updates, backups and access control are part of every build.",
                   },
                   {
                     icon: Zap,
-                    title: "Fast Delivery",
-                    desc: "Agile methodology for rapid time-to-market",
+                    title: "A quote before work starts",
+                    desc: "A written scope and fixed quote after a short discovery call.",
                   },
                   {
                     icon: Users,
-                    title: "24/7 Support",
-                    desc: "Dedicated support whenever you need us",
+                    title: "Support after launch",
+                    desc: "Maintenance plans for updates, fixes and advice.",
                   },
                 ].map((item, idx) => (
                   <div

@@ -121,10 +121,6 @@ export default async function ServicesPage({ params }: PageProps) {
   return (
     <>
       {/* SEO-optimized screen reader heading */}
-      <h1 className="sr-only">
-        IT Services in Sri Lanka - Web Development, Mobile Apps, Cloud
-        Solutions, Cybersecurity | Evision IT
-      </h1>
 
       {/* Hero Section */}
       <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">

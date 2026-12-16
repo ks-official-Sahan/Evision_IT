@@ -286,16 +286,6 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
       <FloatingToc items={tocItems} title="Privacy Policy" />
 
       {/* Sr-only SEO content */}
-      <div className="sr-only">
-        <h1>Privacy Policy - Evision IT Sri Lanka Data Protection</h1>
-        <p>
-          Evision IT privacy policy explains how we collect, use, store, and
-          protect your personal data. Learn about data collection practices,
-          your rights under GDPR and data protection laws, cookie policy, and
-          how to contact us for privacy inquiries. Evision IT is committed to
-          protecting your privacy and securing your information.
-        </p>
-      </div>
 
       {/* Hero Section */}
       <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">

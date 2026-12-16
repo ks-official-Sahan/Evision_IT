@@ -263,7 +263,8 @@ export function ContactForm({ locale }: ContactFormProps) {
           {/* Submit Button */}
           <Button
             type="submit"
-            className="w-full btn-cta bg-accent hover:bg-accent/90 text-white font-semibold h-11"
+            size="lg"
+            className="w-full"
             disabled={isSubmitting}
           >
             {isSubmitting ? (
@@ -279,16 +280,14 @@ export function ContactForm({ locale }: ContactFormProps) {
             )}
           </Button>
 
-          <p className="text-xs text-muted-foreground text-center pt-2">
-            Protected by reCAPTCHA and the Google{" "}
-            <a href="#" className="underline hover:text-foreground">
-              Privacy Policy
-            </a>{" "}
-            and{" "}
-            <a href="#" className="underline hover:text-foreground">
-              Terms of Service
-            </a>{" "}
-            apply.
+          <p className="text-sm text-muted-foreground text-center pt-2">
+            We only use your details to reply.{" "}
+            <a
+              href={`/${locale}/privacy`}
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              Privacy policy
+            </a>
           </p>
         </form>
       </CardContent>

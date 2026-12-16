@@ -317,7 +317,10 @@ export function FibreCanvas({ className }: { className?: string }) {
     probe.style.display = "none";
     host.appendChild(probe);
 
-    type Prog = { p: WebGLProgram; u: Record<string, WebGLUniformLocation | null> };
+    type Prog = {
+      p: WebGLProgram;
+      u: Record<string, WebGLUniformLocation | null>;
+    };
     let gl: WebGL2RenderingContext | null = null;
     let bg: Prog | null = null;
     let fib: Prog | null = null;
@@ -337,7 +340,11 @@ export function FibreCanvas({ className }: { className?: string }) {
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, on: 0, ton: 0 };
     const mirror = () => (host.closest("[dir=rtl]") ? -1 : 1);
 
-    const build = (vsSrc: string, fsSrc: string, names: string[]): Prog | null => {
+    const build = (
+      vsSrc: string,
+      fsSrc: string,
+      names: string[],
+    ): Prog | null => {
       const g = gl!;
       const make = (type: number, src: string) => {
         const s = g.createShader(type)!;
@@ -366,7 +373,15 @@ export function FibreCanvas({ className }: { className?: string }) {
       return { p, u };
     };
 
-    const STRAND_U = ["uRes", "uTime", "uScroll", "uDpr", "uMirror", "uFocus", "uPtr"];
+    const STRAND_U = [
+      "uRes",
+      "uTime",
+      "uScroll",
+      "uDpr",
+      "uMirror",
+      "uFocus",
+      "uPtr",
+    ];
 
     const init = () => {
       gl = canvas.getContext("webgl2", {
@@ -378,18 +393,40 @@ export function FibreCanvas({ className }: { className?: string }) {
         preserveDrawingBuffer: false,
       });
       if (!gl) return false;
-      bg = build(BG_VERT, BG_FRAG, ["uRes", "uGlow", "uDark", "uTime", "uTop", "uLow", "uTint"]);
-      fib = build(FIBRE_VERT, FIBRE_FRAG, [
-        ...STRAND_U, "uSegs", "uDark", "uBody", "uGlow", "uLamp",
+      bg = build(BG_VERT, BG_FRAG, [
+        "uRes",
+        "uGlow",
+        "uDark",
+        "uTime",
+        "uTop",
+        "uLow",
+        "uTint",
       ]);
-      tips = build(TIP_VERT, TIP_FRAG, [...STRAND_U, "uDark", "uGlow", "uLamp"]);
+      fib = build(FIBRE_VERT, FIBRE_FRAG, [
+        ...STRAND_U,
+        "uSegs",
+        "uDark",
+        "uBody",
+        "uGlow",
+        "uLamp",
+      ]);
+      tips = build(TIP_VERT, TIP_FRAG, [
+        ...STRAND_U,
+        "uDark",
+        "uGlow",
+        "uLamp",
+      ]);
       if (!bg || !fib || !tips) return false;
 
       vao = gl.createVertexArray();
       gl.bindVertexArray(vao);
       const buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 3, -1, -1, 3]),
+        gl.STATIC_DRAW,
+      );
       gl.enableVertexAttribArray(0);
       gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       empty = gl.createVertexArray(); // strands and tips are built from gl_VertexID
@@ -411,10 +448,14 @@ export function FibreCanvas({ className }: { className?: string }) {
     const draw = () => {
       if (!gl || !bg || !fib || !tips) return;
       const dpr = resize();
-      const W = canvas.width, H = canvas.height;
+      const W = canvas.width,
+        H = canvas.height;
       gl.viewport(0, 0, W, H);
       const rect = host.getBoundingClientRect();
-      const scroll = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+      const scroll = Math.min(
+        1,
+        Math.max(0, -rect.top / Math.max(1, rect.height)),
+      );
       const m = mirror();
       const focus = 0.12 * Math.sin(time * 0.15) + scroll * 0.9;
 
@@ -423,7 +464,8 @@ export function FibreCanvas({ className }: { className?: string }) {
       gl.useProgram(bg.p);
       gl.bindVertexArray(vao);
       const asp = W / H;
-      const fx = Math.min(0.42, Math.max(0.2, 0.2 + ((asp - 0.6) / 1.0) * 0.22)) * asp;
+      const fx =
+        Math.min(0.42, Math.max(0.2, 0.2 + ((asp - 0.6) / 1.0) * 0.22)) * asp;
       const gx = ((fx * m) / asp) * 0.5 + 0.5;
       gl.uniform2f(bg.u.uRes, W, H);
       gl.uniform2f(bg.u.uGlow, gx * W, (0.5 + scroll * 0.2) * H);
@@ -468,7 +510,8 @@ export function FibreCanvas({ className }: { className?: string }) {
       time = (now - start) / 1000;
 
       // spring toward the pointer, so the strands answer with weight
-      const k = 60, c = 13;
+      const k = 60,
+        c = 13;
       ptr.vx += ((ptr.tx - ptr.x) * k - ptr.vx * c) * dt;
       ptr.vy += ((ptr.ty - ptr.y) * k - ptr.vy * c) * dt;
       ptr.x += ptr.vx * dt;
@@ -553,32 +596,43 @@ export function FibreCanvas({ className }: { className?: string }) {
       }
     };
 
-    if (!init()) {
-      probe.remove();
-      return; // poster stays
-    }
+    // Shader compiles block the main thread; start once the page is idle so
+    // the first taps and hydration are never held up. The poster shows meanwhile.
+    const begin = () => {
+      if (!init()) {
+        probe.remove();
+        return; // poster stays
+      }
 
-    canvas.addEventListener("webglcontextlost", onLost);
-    canvas.addEventListener("webglcontextrestored", onRestored);
-    host.addEventListener("pointermove", onMove, { passive: true });
-    host.addEventListener("pointerdown", onMove, { passive: true });
-    host.addEventListener("pointerup", onRelease);
-    host.addEventListener("pointercancel", onRelease);
-    host.addEventListener("pointerleave", onLeave);
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("resize", onResize, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    reduce.addEventListener("change", onMotionPref);
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-    io.observe(canvas);
+      canvas.addEventListener("webglcontextlost", onLost);
+      canvas.addEventListener("webglcontextrestored", onRestored);
+      host.addEventListener("pointermove", onMove, { passive: true });
+      host.addEventListener("pointerdown", onMove, { passive: true });
+      host.addEventListener("pointerup", onRelease);
+      host.addEventListener("pointercancel", onRelease);
+      host.addEventListener("pointerleave", onLeave);
+      document.addEventListener("visibilitychange", onVisibility);
+      window.addEventListener("resize", onResize, { passive: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
+      reduce.addEventListener("change", onMotionPref);
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+      io.observe(canvas);
 
-    stillFrame();
-    schedule();
+      stillFrame();
+      schedule();
+    };
+    // Safari has no requestIdleCallback.
+    const ric = typeof window.requestIdleCallback === "function";
+    const idle = ric
+      ? window.requestIdleCallback(begin, { timeout: 1500 })
+      : setTimeout(begin, 300);
 
     return () => {
+      if (ric) window.cancelIdleCallback(idle as number);
+      else clearTimeout(idle);
       cancelAnimationFrame(raf);
       io.disconnect();
       themeObserver.disconnect();

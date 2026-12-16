@@ -85,10 +85,11 @@ export function Breadcrumbs({
                           ? item.href
                           : `/${locale}${item.href.startsWith("/") ? "" : "/"}${item.href}`
                     }
-                    className="transition-colors hover:text-foreground"
+                    aria-label={index === 0 ? "Home" : undefined}
+                    className="-my-2 inline-flex min-h-10 min-w-10 items-center transition-colors hover:text-foreground"
                   >
                     {index === 0 ? (
-                      <Home className="h-4 w-4" aria-label="Home" />
+                      <Home className="h-4 w-4" aria-hidden />
                     ) : (
                       item.label
                     )}

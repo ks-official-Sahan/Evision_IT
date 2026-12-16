@@ -412,7 +412,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
               className="flex-1 px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
               aria-label="Email address"
             />
-            <Button size="lg" className="btn-glow">
+            <Button size="lg">
               Subscribe
             </Button>
           </div>

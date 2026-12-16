@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 // Pill buttons: 48px tall, 24px side padding, 17px semibold label, icon 10px from label.
 // Press answers on touch-down (scale .97, 120ms); hover is gated to fine pointers.
 const buttonVariants = cva(
-  "inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition-[transform,background-color,color,border-color,box-shadow] duration-150 ease-[var(--ease-out)] active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[18px] shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive",
+  "inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition-[transform,background-color,color,border-color,box-shadow,filter] duration-150 ease-[var(--ease-out)] active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[18px] shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(10_22_101/0.18),0_6px_16px_-6px_rgb(10_22_101/0.35)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_0_24px_-4px_rgb(111_214_244/0.45)] [@media(hover:hover)]:hover:bg-primary/90",
+          "bg-loud text-loud-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_1px_2px_rgb(120_40_0/0.2),0_8px_18px_-8px_rgb(232_89_12/0.55)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_0_28px_-6px_rgb(255_181_71/0.5)] [@media(hover:hover)]:hover:brightness-105",
         destructive:
           "bg-destructive text-white [@media(hover:hover)]:hover:bg-destructive/90",
         outline:

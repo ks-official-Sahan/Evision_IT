@@ -104,10 +104,10 @@ const solutions = [
     id: "managed-support",
     title: "Managed IT Support",
     description:
-      "Keep your systems running smoothly with proactive monitoring, maintenance, and 24/7 technical support.",
+      "Keep your systems running smoothly with proactive monitoring, maintenance and responsive technical support.",
     icon: "shield",
     features: [
-      "24/7 System Monitoring",
+      "Proactive system monitoring",
       "Preventive Maintenance",
       "Help Desk Support",
       "Performance Optimization",
@@ -153,8 +153,8 @@ const benefits = [
   },
   {
     icon: Clock,
-    title: "24/7 Support",
-    description: "Round-the-clock technical assistance",
+    title: "Responsive Support",
+    description: "Technical help when something needs fixing",
   },
 ];
 
@@ -270,7 +270,7 @@ export default async function SolutionsPage({ params }: PageProps) {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="btn-cta btn-glow" asChild>
+              <Button size="lg" asChild>
                 <Link href={`/${locale}/contact` as Route}>
                   Get Started
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -431,7 +431,7 @@ export default async function SolutionsPage({ params }: PageProps) {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="btn-cta btn-glow" asChild>
+            <Button size="lg" asChild>
               <Link href={`/${locale}/contact` as Route}>
                 Schedule Consultation
                 <ArrowRight className="ml-2 h-5 w-5" />

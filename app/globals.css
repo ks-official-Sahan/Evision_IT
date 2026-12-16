@@ -18,6 +18,9 @@
   --mist: #0a1665;
   --contour: #0b6f8c;
   --lamp: #97500f;
+  /* One loud colour, kept for the primary action only. Label 5.2:1, edge 3.1:1. */
+  --loud: #e8590c;
+  --loud-foreground: #0b1030;
   --hairline: rgb(10 22 101 / 0.14);
 
   /* Brand */
@@ -41,13 +44,13 @@
   --text-high-contrast: #060d40;
   --text-subtle: #4a5372; /* 6.6:1 on ground */
   --text-on-accent: #f8faf6;
-  --accent: #0b6f8c; /* 5.0:1 on ground */
+  --accent: #095f79; /* 6.3:1 on ground, 5.8:1 on field */
   --accent-foreground: #f8faf6;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --border: rgb(10 22 101 / 0.16);
   --input: rgb(10 22 101 / 0.28);
-  --ring: #0b6f8c;
+  --ring: #095f79;
 
   --chart-1: #0a1665;
   --chart-2: #0b6f8c;
@@ -122,6 +125,8 @@
   --mist: #e9edf3;
   --contour: #6fd6f4;
   --lamp: #f3b25e;
+  --loud: #ffb547; /* label 10.6:1 */
+  --loud-foreground: #0b1030;
   --hairline: rgb(233 237 243 / 0.12);
 
   --brand-primary: #a9b6e8;
@@ -205,6 +210,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-loud: var(--loud);
+  --color-loud-foreground: var(--loud-foreground);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

@@ -229,7 +229,7 @@ function BlogContent({
                         >
                           {post.category}
                         </Badge>
-                        <Badge className="text-xs bg-accent/80 text-accent-foreground">
+                        <Badge className="text-xs bg-accent text-accent-foreground">
                           <Sparkles className="w-2.5 h-2.5 mr-0.5" />
                           Featured
                         </Badge>

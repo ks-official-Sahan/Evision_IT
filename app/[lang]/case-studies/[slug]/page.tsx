@@ -337,7 +337,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             results like those achieved for {caseStudy.client}.
           </p>
           <Link href={`/${locale}/contact`}>
-            <Button size="lg" className="btn-glow">
+            <Button size="lg">
               Start Your Project
             </Button>
           </Link>

@@ -16,11 +16,9 @@ import {
   Lightbulb,
   Award,
   Users,
-  Clock,
   Building2,
   Zap,
   Globe,
-  CheckCircle2,
 } from "lucide-react";
 
 interface CompanyClientProps {
@@ -48,13 +46,6 @@ const itemVariants: Variants = {
 };
 
 export default function CompanyClient({ locale, dict }: CompanyClientProps) {
-  const stats = [
-    { value: "100+", label: "Projects Delivered", icon: CheckCircle2 },
-    { value: "30+", label: "Active Clients", icon: Users },
-    { value: "2+", label: "Years Experience", icon: Clock },
-    { value: "99.9%", label: "Uptime SLA", icon: Zap },
-  ];
-
   const values = [
     {
       icon: Lightbulb,
@@ -147,28 +138,6 @@ export default function CompanyClient({ locale, dict }: CompanyClientProps) {
               </p>
             </motion.div>
 
-            {/* Stats Strip */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
-            >
-              {stats.map((stat, index) => (
-                <div
-                  key={index}
-                  className="relative group p-4 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 hover:border-accent/40 transition-all duration-300"
-                >
-                  <div className="flex flex-col items-center text-center gap-2">
-                    <stat.icon className="h-5 w-5 text-accent" />
-                    <span className="text-2xl md:text-3xl font-bold text-foreground">
-                      {stat.value}
-                    </span>
-                    <span className="text-xs md:text-sm text-muted-foreground">
-                      {stat.label}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
         </Container>
       </Section>

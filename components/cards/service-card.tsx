@@ -105,7 +105,7 @@ export function ServiceCard({
           <p className="text-muted-foreground text-sm leading-relaxed mb-6 text-pretty">
             {service.excerpt}
           </p>
-          <div className="flex items-center text-sm font-semibold text-accent/90 group-hover:text-accent">
+          <div className="flex items-center text-sm font-semibold text-accent">
             Learn more
             <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </div>

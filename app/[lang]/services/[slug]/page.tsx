@@ -189,7 +189,7 @@ export default async function ServicePage({ params }: PageProps) {
               </div>
 
               <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="btn-cta btn-glow" asChild>
+                <Button size="lg" asChild>
                   <Link href={`/${locale}/contact` as any}>
                     Get Started
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -412,7 +412,7 @@ export default async function ServicePage({ params }: PageProps) {
             Let&apos;s discuss how we can help you achieve your business goals.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="btn-cta">
+            <Button asChild>
               <Link href={`/${locale}/contact` as any}>
                 Schedule a Consultation
               </Link>

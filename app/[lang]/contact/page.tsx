@@ -87,7 +87,7 @@ export default async function ContactPage({ params }: PageProps) {
     {
       title: "Office",
       value: siteConfig.contact.address,
-      href: "#",
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`,
       icon: MapPin,
       description: "Come visit our HQ",
     },
@@ -156,7 +156,7 @@ export default async function ContactPage({ params }: PageProps) {
                 {contactInfo.map((item, index) => (
                   <Card
                     key={index}
-                    className="bg-card/30 backdrop-blur-sm border-border/50 hover:border-accent/40 transition-colors group"
+                    className="bg-card border-border hover:border-accent/40 transition-colors group"
                   >
                     <CardContent className="p-4 flex gap-4">
                       <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-colors shrink-0">
@@ -169,16 +169,19 @@ export default async function ContactPage({ params }: PageProps) {
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="text-sm font-medium hover:text-accent transition-colors truncate block"
+                            {...(item.href.startsWith("http")
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                            className="text-sm font-medium hover:text-accent transition-colors block py-1 [overflow-wrap:anywhere]"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <p className="text-sm text-muted-foreground truncate">
+                          <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
                             {item.value}
                           </p>
                         )}
-                        <p className="text-xs text-muted-foreground mt-0.5">
+                        <p className="text-sm text-muted-foreground mt-0.5">
                           {item.description}
                         </p>
                       </div>
@@ -190,9 +193,6 @@ export default async function ContactPage({ params }: PageProps) {
 
             {/* Right Column: Form */}
             <div className="relative">
-              {/* Decorative Elements behind form */}
-              <div className="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 bg-accent/20 rounded-full blur-3xl opacity-30 animate-pulse" />
-              <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl opacity-30 delay-1000 animate-pulse" />
 
               <div className="relative z-10">
                 <ContactForm locale={locale} />

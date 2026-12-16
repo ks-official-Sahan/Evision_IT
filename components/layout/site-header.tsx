@@ -8,7 +8,6 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig, type Locale } from "@/lib/config";
-import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import ThemeSwitcher from "@/components/layout/theme-switcher";
 
@@ -73,7 +72,11 @@ export function SiteHeader({ locale = "en", labels = {} }: SiteHeaderProps) {
   }, [open]);
 
   // Close the menu when the route changes.
-  React.useEffect(() => setOpen(false), [pathname]);
+  const [menuPath, setMenuPath] = React.useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   const links = NAV.map((item) => ({
     ...item,

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 interface FloatingCTAProps {
   locale?: string;
-  labels?: { open: string; close: string; label: string };
+  labels?: { open: string; close: string; label: string; meeting?: string };
   className?: string;
 }
 
@@ -29,7 +29,9 @@ export function FloatingCTA({ locale = "en", labels, className }: FloatingCTAPro
     let raf = 0;
     const check = () => {
       raf = 0;
-      setShown(window.scrollY > window.innerHeight * 0.85);
+      const visible = window.scrollY > window.innerHeight * 0.85;
+      setShown(visible);
+      if (!visible) setOpen(false);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -56,17 +58,13 @@ export function FloatingCTA({ locale = "en", labels, className }: FloatingCTAPro
     };
   }, [open]);
 
-  useEffect(() => {
-    if (!shown) setOpen(false);
-  }, [shown]);
-
   if (pathname?.includes("/contact")) return null;
 
   const actions = [
     { id: "whatsapp", label: "WhatsApp", href: siteConfig.links.whatsapp, icon: WhatsAppIcon, external: true },
     { id: "call", label: siteConfig.contact.phoneDisplay, href: `tel:${siteConfig.contact.phone}`, icon: Phone },
     { id: "email", label: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}`, icon: Mail },
-    { id: "meeting", label: "Book a call", href: `/${locale}/contact?type=meeting`, icon: CalendarDays },
+    { id: "meeting", label: text.meeting ?? "Book a call", href: `/${locale}/contact?type=meeting`, icon: CalendarDays },
   ];
 
   return (

@@ -3,13 +3,14 @@ import { Logo } from "@/components/brand/logo";
 import { cacheLife } from "next/cache";
 import { Container } from "@/components/ui/container";
 import { siteConfig, DEFAULT_LOCALE, type Locale } from "@/lib/config";
+import { getDictionary } from "@/lib/i18n/get-dict";
 import { Linkedin, Facebook, Github, Mail, Phone, MapPin } from "lucide-react";
 
 interface SiteFooterProps {
   locale?: Locale;
 }
 
-const getFooterLinks = (locale: Locale) => ({
+const getFooterLinks = (locale: Locale, nav: Record<string, string>) => ({
   build: [
     { label: "Web Development", href: `/${locale}/services/web-development` },
     { label: "Mobile Apps", href: `/${locale}/services/mobile-apps` },
@@ -23,14 +24,14 @@ const getFooterLinks = (locale: Locale) => ({
     { label: "Managed IT", href: `/${locale}/services/managed-it` },
   ],
   company: [
-    { label: "About Us", href: `/${locale}/company` },
-    { label: "How We Work", href: `/${locale}/how-we-work` },
-    { label: "Blog", href: `/${locale}/blog` },
-    { label: "Contact", href: `/${locale}/contact` },
+    { label: nav.company, href: `/${locale}/company` },
+    { label: nav.howWeWork, href: `/${locale}/how-we-work` },
+    { label: nav.blog, href: `/${locale}/blog` },
+    { label: nav.contact, href: `/${locale}/contact` },
   ],
   legal: [
-    { label: "Privacy Policy", href: `/${locale}/privacy` },
-    { label: "Terms of Service", href: `/${locale}/terms` },
+    { label: nav.privacy, href: `/${locale}/privacy` },
+    { label: nav.terms, href: `/${locale}/terms` },
   ],
 });
 
@@ -56,7 +57,9 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
   "use cache";
   cacheLife({ stale: 86400, revalidate: 604800, expire: 2592000 });
 
-  const footerLinks = getFooterLinks(locale);
+  const dict = await getDictionary(locale);
+  const f = dict.footer;
+  const footerLinks = getFooterLinks(locale, dict.nav);
   return (
     <footer className="border-t border-hairline bg-field">
       <Container>
@@ -68,7 +71,7 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
           <Logo />
               </Link>
               <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
-                {siteConfig.description}
+                {f.about}
               </p>
               <div className="mt-6 space-y-3">
                 <a
@@ -108,8 +111,8 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
 
             {/* Links Columns */}
             <div>
-              <h3 className="font-display text-sm font-semibold text-foreground">Build</h3>
-              <ul className="mt-3">
+              <h3 className="font-display text-sm font-semibold text-foreground">{dict.servicesPage.build}</h3>
+              <ul className="mt-3" lang="en">
                 {footerLinks.build.map((link) => (
                   <li key={link.href}>
                     <Link
@@ -124,8 +127,8 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             </div>
 
             <div>
-              <h3 className="font-display text-sm font-semibold text-foreground">Run &amp; protect</h3>
-              <ul className="mt-3">
+              <h3 className="font-display text-sm font-semibold text-foreground">{dict.servicesPage.run}</h3>
+              <ul className="mt-3" lang="en">
                 {footerLinks.run.map((link) => (
                   <li key={link.href}>
                     <Link
@@ -140,7 +143,7 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
             </div>
 
             <div>
-              <h3 className="font-display text-sm font-semibold text-foreground">Company</h3>
+              <h3 className="font-display text-sm font-semibold text-foreground">{f.company}</h3>
               <ul className="mt-3">
                 {footerLinks.company.map((link) => (
                   <li key={link.href}>
@@ -153,7 +156,7 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
                   </li>
                 ))}
               </ul>
-              <h3 className="mt-6 font-display text-sm font-semibold text-foreground">Legal</h3>
+              <h3 className="mt-6 font-display text-sm font-semibold text-foreground">{f.legal}</h3>
               <ul className="mt-3">
                 {footerLinks.legal.map((link) => (
                   <li key={link.href}>
@@ -174,15 +177,12 @@ export async function SiteFooter({ locale = "en" }: SiteFooterProps) {
         <div className="border-t border-hairline py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
-              reserved.
-            </p>
-            <p className="text-sm text-muted-foreground">
-              {siteConfig.tagline}
+              &copy; {new Date().getFullYear()} {siteConfig.name}. {f.rights}
             </p>
             {/* English-only page, so it links straight to its canonical URL. */}
             <Link
               href={`/${DEFAULT_LOCALE}/developer`}
+              lang="en"
               className="inline-flex min-h-11 items-center text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               Find the developer

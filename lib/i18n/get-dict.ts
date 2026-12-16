@@ -15,6 +15,7 @@ export type Dictionary = {
   trust: Record<string, string>;
   cta: Record<string, string>;
   footer: Record<string, string>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose JSON; sections are typed where used
   [key: string]: any;
 };
 
@@ -34,7 +35,7 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
     );
 
     return dictionary;
-  } catch (error) {
+  } catch {
     console.error(`[i18n] Failed to load dictionary for locale: ${locale}`);
 
     // Recursive fallback check to prevent infinite loop

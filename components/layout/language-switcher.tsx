@@ -46,7 +46,6 @@ export function LanguageSwitcher({
     router.push(newPath);
   };
 
-  const currentLabel = LOCALE_LABELS[currentLocale];
 
   return (
     <DropdownMenu>

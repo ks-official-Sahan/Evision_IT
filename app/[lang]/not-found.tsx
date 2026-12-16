@@ -3,12 +3,9 @@ import {
   Home,
   ArrowLeft,
   Search,
-  FileQuestion,
   HelpCircle,
   Mail,
-  Map,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
 export default function NotFound() {

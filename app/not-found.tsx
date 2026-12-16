@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Search, Home, FileQuestion, ArrowLeft } from "lucide-react";
+import { Home, FileQuestion } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {

@@ -11,7 +11,11 @@ const text = (value: unknown) => ({
 // nothing in browsers without navigator.modelContext.
 export function WebMcp() {
   useEffect(() => {
-    const mc = (navigator as any).modelContext;
+    const mc = (
+      navigator as Navigator & {
+        modelContext?: { registerTool: (tool: object, opts: { signal: AbortSignal }) => void };
+      }
+    ).modelContext;
     if (!mc?.registerTool) return;
     const controller = new AbortController();
     const register = (tool: object) => {
@@ -65,7 +69,7 @@ export function WebMcp() {
         },
         required: ["message"],
       },
-      execute: async (input: any) => {
+      execute: async (input?: { name?: unknown; message?: unknown }) => {
         const message = String(input?.message ?? "").trim();
         if (!message) return text("message is required.");
         const name = String(input?.name ?? "").trim();

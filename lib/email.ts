@@ -36,7 +36,7 @@ export async function sendEmail(
 
 export async function sendAdminNotification(
   subject: string,
-  details: Record<string, any>,
+  details: Record<string, unknown>,
 ) {
   const adminEmail = siteConfig.contact.email || "admin@evisionit.com";
   const formattedDetails = Object.entries(details)

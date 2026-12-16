@@ -66,7 +66,7 @@ export async function getGitHub(): Promise<GitHubData> {
     ]);
     cacheLife("hours");
 
-    const slimRepos: Repo[] = (Array.isArray(repos) ? repos : []).map((r: any) => ({
+    const slimRepos: Repo[] = (Array.isArray(repos) ? repos : []).map((r: Repo) => ({
       id: r.id,
       name: r.name,
       html_url: r.html_url,
@@ -98,17 +98,17 @@ export async function getGitHub(): Promise<GitHubData> {
       pinned,
       repos: byStars.slice(0, 12),
       events: (Array.isArray(events) ? events : [])
-        .map((e: any) => ({
+        .map((e: { id: string; type: string; repo: { name: string }; created_at: string }) => ({
           id: e.id,
           type: e.type,
-          repo: { name: e.repo?.name, url: `https://github.com/${e.repo?.name}` },
+          repo: { name: e.repo.name, url: `https://github.com/${e.repo.name}` },
           created_at: e.created_at,
         }))
         .slice(0, 20),
     };
-  } catch (e: any) {
+  } catch (e) {
     // A failed request is kept only for minutes, so GitHub is asked again soon.
     cacheLife("minutes");
-    return { error: true, message: e?.message || "GitHub error" };
+    return { error: true, message: e instanceof Error ? e.message : "GitHub error" };
   }
 }

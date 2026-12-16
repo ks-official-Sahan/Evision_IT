@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -30,7 +30,6 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const locale = getValidLocale(lang) as Locale;
-  const localeLabel = LOCALE_LABELS[locale];
 
   return {
     metadataBase: new URL(siteConfig.url),

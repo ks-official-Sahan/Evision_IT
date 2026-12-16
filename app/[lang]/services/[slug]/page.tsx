@@ -48,8 +48,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { lang, slug } = await params;
-  const locale = getValidLocale(lang) as Locale;
+  const { slug } = await params;
   const service = getServiceBySlug(slug);
 
   if (!service) {

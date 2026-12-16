@@ -75,44 +75,6 @@
       ]
     }
   },
-  "quiz": {
-    "step": "Step",
-    "of": "of",
-    "whatAreYouBuilding": "What are you building?",
-    "whatAreYouBuildingDesc": "Select the primary digital product or solution you need.",
-    "webApp": "Web App",
-    "mobileApp": "Mobile App",
-    "marketingPlatform": "Marketing Platform",
-    "itInfrastructure": "IT Infrastructure",
-    "whatsYourTimeline": "What's your timeline?",
-    "whatsYourTimelineDesc": "How soon do you need the solution completed?",
-    "asap": "ASAP (1-2 months)",
-    "soon": "Soon (2-6 months)",
-    "planned": "Planned (6-12 months)",
-    "flexible": "Flexible timeline",
-    "whatOutcome": "What outcome matters most?",
-    "whatOutcomeDesc": "What's your primary business objective?",
-    "revenueGrowth": "Revenue Growth",
-    "securityCompliance": "Security & Compliance",
-    "operationalEfficiency": "Operational Efficiency",
-    "timeToMarket": "Time-to-Market Speed",
-    "back": "Back",
-    "next": "Next",
-    "getRecommendation": "Get Recommendation",
-    "recommendedSolution": "Recommended Solution",
-    "recommendedSolutionDesc": "Based on your answers, here's what we recommend for your project.",
-    "whatsIncluded": "What's included:",
-    "startOver": "Start Over",
-    "getQuoteForProject": "Get a Quote for This Project",
-    "customWebApp": "Custom Web Application Development",
-    "customWebAppDesc": "We'll build a high-performance, scalable web app tailored to your business needs with modern tech stack.",
-    "crossPlatformMobile": "Cross-Platform Mobile App",
-    "crossPlatformMobileDesc": "Native or cross-platform apps for iOS and Android built with the latest frameworks and best practices.",
-    "digitalMarketing": "Digital Marketing Solution",
-    "digitalMarketingDesc": "SEO, content marketing, paid ads, and conversion optimization to drive sustainable growth.",
-    "itInfrastructureSolution": "IT Infrastructure & Cloud Solutions",
-    "itInfrastructureSolutionDesc": "Scalable, secure cloud infrastructure and managed IT services for your growing business."
-  },
   "process": {
     "title": "Our Process",
     "badge": "Our Process",
@@ -312,7 +274,10 @@
     "solutions": "Solutions",
     "services": "Services",
     "company": "Company",
-    "followUs": "Follow Us"
+    "followUs": "Follow Us",
+    "legal": "Legal",
+    "rights": "All rights reserved.",
+    "about": "Sri Lankan IT company, working since 2020. Websites, apps, online stores and the IT behind them."
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -503,7 +468,8 @@
     "dock": {
       "label": "Quick contact",
       "open": "Contact options",
-      "close": "Close contact options"
+      "close": "Close contact options",
+      "meeting": "Book a call"
     }
   },
   "howWeWork": {

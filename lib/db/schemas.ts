@@ -3,7 +3,7 @@
    ============================================================================ */
 
 import { z } from "zod";
-import { SUPPORTED_LOCALES, type Locale } from "@/lib/config";
+import { SUPPORTED_LOCALES } from "@/lib/config";
 
 /* ============================================================================
    Translation Schema - Base type for localizable content
@@ -21,34 +21,6 @@ export const TranslationSchema = z.record(
 );
 
 export type Translation = z.infer<typeof TranslationSchema>;
-
-/* ============================================================================
-   Quiz Submission Schema - User responses from solution finder quiz
-   ============================================================================ */
-
-export const QuizSubmissionSchema = z.object({
-  _id: z.any().optional(), // MongoDB ObjectId
-  step1: z.enum([
-    "web-application",
-    "mobile-application",
-    "marketing-platform",
-    "it-infrastructure",
-  ]),
-  step2: z.enum(["urgent", "soon", "planned", "flexible"]),
-  step3: z.enum([
-    "revenue-growth",
-    "security-compliance",
-    "efficiency",
-    "speed",
-  ]),
-  email: z.string().email().optional(),
-  phone: z.string().optional(),
-  submittedAt: z.date().default(() => new Date()),
-  ipAddress: z.string().optional(),
-  userAgent: z.string().optional(),
-});
-
-export type QuizSubmission = z.infer<typeof QuizSubmissionSchema>;
 
 /* ============================================================================
    Page Schema - Static pages with translations

@@ -34,20 +34,43 @@ export function SiteHeader({ locale = "en", labels = {} }: SiteHeaderProps) {
   const t = (key: string, fallback: string) => labels[key] ?? fallback;
   const contactLabel = t("contact", "Contact");
 
-  // Push, don't cover: the page shell slides aside and shrinks to 86%,
-  // pivoting on whatever part of the page is in view.
+  // Shrink what you see: the shell is clipped to the visible viewport and
+  // scales about its centre, so the card keeps the same view. The clip stays
+  // until the close transition ends, or the rest of the page would flash in.
   React.useEffect(() => {
     const shell = document.querySelector<HTMLElement>("[data-page-shell]");
     if (!shell) return;
     if (open) {
+      const top = window.scrollY;
+      // "ready" turns on the scroll lock and a square clip; measure after it,
+      // since locking scroll can change the page's layout height.
+      shell.dataset.menu = "ready";
+      const vh = window.innerHeight;
+      shell.style.setProperty("--menu-origin-y", `${top + vh / 2}px`);
+      shell.style.setProperty("--menu-clip-top", `${top}px`);
       shell.style.setProperty(
-        "--menu-origin-y",
-        `${window.scrollY + window.innerHeight / 2}px`,
+        "--menu-clip-bottom",
+        `${Math.max(0, shell.offsetHeight - top - vh)}px`,
       );
+      if (window.scrollY !== top) window.scrollTo(0, top);
+      void shell.offsetWidth; // commit the square clip so the corners round in
       shell.dataset.menu = "open";
-    } else {
-      delete shell.dataset.menu;
+      return;
     }
+    if (shell.dataset.menu !== "open") return;
+    shell.dataset.menu = "closing";
+    const done = () => {
+      if (shell.dataset.menu === "closing") delete shell.dataset.menu;
+    };
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target === shell && e.propertyName === "transform") done();
+    };
+    shell.addEventListener("transitionend", onEnd);
+    const timer = window.setTimeout(done, 700); // reduced motion or desktop: no transition fires
+    return () => {
+      shell.removeEventListener("transitionend", onEnd);
+      window.clearTimeout(timer);
+    };
   }, [open]);
 
   // Close the menu when the route changes.

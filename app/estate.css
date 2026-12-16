@@ -165,29 +165,103 @@
   transform: rotate(-45deg);
 }
 
-/* ---------- Side menu: push, don't cover ---------- */
+/* ---------- Side menu: shrink what you see ----------
+   The page scales about the centre of the viewport and is clipped to what
+   was on screen, so it becomes a card of the same view with even margins
+   top and bottom, then slides aside to uncover the menu beneath it. */
 .page-shell {
   position: relative;
   z-index: 1;
-  transform-origin: 0% var(--menu-origin-y, 50vh);
+  transform-origin: 50% var(--menu-origin-y, 50vh);
+  /* card's near edge lands 1rem short of the menu: 93vw - shift = 100vw - menu - 1rem */
+  --menu-shift: calc(var(--menu-w) + 1rem - 7vw);
   transition:
     transform 480ms var(--ease-drawer),
-    border-radius 480ms var(--ease-drawer),
-    box-shadow 480ms var(--ease-drawer);
+    clip-path 480ms var(--ease-drawer);
+}
+.page-shell[data-menu] {
+  clip-path: inset(var(--menu-clip-top, 0px) 0 var(--menu-clip-bottom, 0px) 0 round 0);
 }
 .page-shell[data-menu="open"] {
-  transform: translateX(-62vw) scale(0.86);
-  border-radius: 1.5rem;
-  overflow: clip;
-  box-shadow:
-    0 0 0 1px var(--hairline),
-    0 30px 80px -20px rgb(0 0 0 / 0.45);
-}
-.page-shell[dir="rtl"] {
-  transform-origin: 100% var(--menu-origin-y, 50vh);
+  transform: translateX(calc(-1 * var(--menu-shift))) scale(0.86);
+  clip-path: inset(var(--menu-clip-top, 0px) 0 var(--menu-clip-bottom, 0px) 0 round 1.75rem);
 }
 .page-shell[dir="rtl"][data-menu="open"] {
-  transform: translateX(62vw) scale(0.86);
+  transform: translateX(var(--menu-shift)) scale(0.86);
+}
+/* Hairline edge drawn inside the clip, so the card still reads where a
+   section shares the menu's colour. */
+.page-shell[data-menu]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--menu-clip-top, 0px);
+  block-size: 100vh;
+  border-radius: 1.75rem;
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 300ms var(--ease-out);
+}
+.page-shell[data-menu="open"]::after {
+  opacity: 1;
+}
+/* The margins round the card show the menu's surface, not the page colour. */
+html {
+  --menu-w: min(68vw, 22rem);
+}
+html:has(.page-shell[data-menu]),
+html:has(.page-shell[data-menu]) body {
+  background: var(--field);
+}
+/* No scrolling behind the menu: the card is a still frame of one view.
+   (Radix locks scroll only through its Overlay, which this menu has none of.) */
+html:has(.page-shell[data-menu]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+/* The card's shadow. clip-path cuts off any shadow on the shell itself, so a
+   fixed twin of the card, painted just beneath it, carries the shadow and
+   follows the same transform. Light falls from above: the shadow drops down.
+   On dark a soft lit rim stands in for a shadow that would vanish. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1.75rem;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  box-shadow:
+    0 2px 4px rgb(10 22 101 / 0.06),
+    0 18px 40px -12px rgb(10 22 101 / 0.28),
+    0 40px 90px -30px rgb(10 22 101 / 0.32);
+  transition:
+    transform 480ms var(--ease-drawer),
+    opacity 300ms var(--ease-out);
+}
+.dark body::before {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 24px 60px -16px rgb(0 0 0 / 0.65),
+    0 0 80px -20px rgb(37 187 232 / 0.18);
+}
+body:has(.page-shell[data-menu="open"])::before {
+  opacity: 1;
+  transform: translateX(calc(-1 * (var(--menu-w) + 1rem - 7vw))) scale(0.86);
+}
+body:has(.page-shell[dir="rtl"][data-menu="open"])::before {
+  transform: translateX(calc(var(--menu-w) + 1rem - 7vw)) scale(0.86);
+}
+@media (min-width: 1024px) {
+  html:has(.page-shell[data-menu]) {
+    overflow: visible;
+  }
+  body::before {
+    display: none;
+  }
 }
 
 .push-menu {
@@ -197,7 +271,7 @@
   z-index: 0;
   display: flex;
   flex-direction: column;
-  inline-size: min(78vw, 24rem);
+  inline-size: var(--menu-w);
   padding: 1rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
   background: var(--field);
   color: var(--foreground);
@@ -263,11 +337,14 @@
   .page-shell[dir="rtl"] {
     transition: none;
   }
+  .page-shell[data-menu],
   .page-shell[data-menu="open"],
   .page-shell[dir="rtl"][data-menu="open"] {
     transform: none;
-    border-radius: 0;
-    box-shadow: none;
+    clip-path: none;
+  }
+  body::before {
+    display: none;
   }
   /* Without the push, the menu has to sit on top. */
   .push-menu {
@@ -294,8 +371,10 @@
 
 /* The menu is mobile-only; never leave the page pushed on resize. */
 @media (min-width: 1024px) {
+  .page-shell[data-menu],
   .page-shell[data-menu="open"] {
     transform: none;
+    clip-path: none;
   }
 }
 

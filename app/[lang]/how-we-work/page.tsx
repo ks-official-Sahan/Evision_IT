@@ -6,7 +6,7 @@ import { siteConfig, SUPPORTED_LOCALES, type Locale } from "@/lib/config";
 import { getDictionary } from "@/lib/i18n/get-dict";
 import type { HomeCopy } from "@/lib/i18n/home-copy";
 import { ProcessClimb } from "@/components/home/home-sections";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { PageHead } from "@/components/layout/page-head";
 import { Button } from "@/components/ui/button";
 
 interface HowWeWorkCopy {
@@ -60,15 +60,13 @@ export default async function HowWeWorkPage({ params }: PageProps) {
 
   return (
     <>
-      <section className="estate-section" aria-labelledby="hww-title">
-        <div className="estate-wrap">
-          <Breadcrumbs items={[{ label: nav.howWeWork, href: "/how-we-work" }]} locale={locale} />
-          <header className="estate-head">
-            <h1 id="hww-title">{copy.title}</h1>
-            <p>{copy.lede}</p>
-          </header>
-        </div>
-      </section>
+      <PageHead
+        id="hww-title"
+        locale={locale}
+        crumbs={[{ label: nav.howWeWork, href: `/${locale}/how-we-work` }]}
+        title={copy.title}
+        lede={copy.lede}
+      />
 
       <ProcessClimb copy={home} />
 

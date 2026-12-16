@@ -6,7 +6,7 @@ import { sendEmail, sendAdminNotification } from "@/lib/email";
 // Validation schema
 const ContactFormPayload = z.object({
   firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
+  lastName: z.string().default(""),
   email: z.string().email("Valid email required"),
   phone: z.string().optional(),
   company: z.string().optional(),

@@ -1,296 +1,181 @@
 "use client";
 
 import * as React from "react";
-import { type Locale } from "@/lib/config";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { Loader2, CheckCircle2, Send, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
 
-interface ContactFormProps {
-  locale: Locale;
+export interface ContactFormCopy {
+  title: string;
+  lede: string;
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  service: string;
+  message: string;
+  messageHint: string;
+  optional: string;
+  choose: string;
+  other: string;
+  submit: string;
+  submitting: string;
+  error: string;
+  privacy: string;
+  privacyLink: string;
+  sentTitle: string;
+  sentBody: string;
+  again: string;
 }
 
-export function ContactForm({ locale }: ContactFormProps) {
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isSuccess, setIsSuccess] = React.useState(false);
-  const { toast } = useToast();
-  const projectTypeRef = React.useRef<HTMLSelectElement>(null);
+interface ContactFormProps {
+  locale: string;
+  copy: ContactFormCopy;
+  services: { slug: string; title: string }[];
+}
 
-  // Carry the goal picked on the home page (?topic=…) into the form.
+export function ContactForm({ locale, copy, services }: ContactFormProps) {
+  const [state, setState] = React.useState<"idle" | "sending" | "sent" | "error">("idle");
+  const serviceRef = React.useRef<HTMLSelectElement>(null);
+  const sentRef = React.useRef<HTMLHeadingElement>(null);
+
+  // Carry the service picked elsewhere (?topic=<slug>) into the form.
   React.useEffect(() => {
     const topic = new URLSearchParams(window.location.search).get("topic");
-    const select = projectTypeRef.current;
+    const select = serviceRef.current;
     if (topic && select && Array.from(select.options).some((o) => o.value === topic)) {
       select.value = topic;
     }
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  React.useEffect(() => {
+    if (state === "sent") sentRef.current?.focus();
+  }, [state]);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    const formData = new FormData(e.currentTarget);
-    const data = {
-      firstName: formData.get("firstName"),
-      lastName: formData.get("lastName"),
-      email: formData.get("email"),
-      phone: formData.get("phone"),
-      company: formData.get("company"),
-      projectType: formData.get("projectType"),
-      budget: formData.get("budget"),
-      timeline: formData.get("timeline"),
-      message: formData.get("message"),
-      locale,
-      website: formData.get("website"), // Honeypot field
-    };
-
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    // One name field; the API keeps first and last for the reply greeting.
+    const [firstName, ...rest] = String(data.get("name") ?? "").trim().split(/\s+/);
+    setState("sending");
     try {
-      const response = await fetch("/api/contact-submission", {
+      const res = await fetch("/api/contact-submission", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          firstName,
+          lastName: rest.join(" "),
+          email: String(data.get("email") ?? "").trim(),
+          phone: String(data.get("phone") ?? "").trim(),
+          company: String(data.get("company") ?? "").trim(),
+          projectType: data.get("projectType"),
+          message: String(data.get("message") ?? "").trim(),
+          locale,
+          website: data.get("website"),
+        }),
       });
-
-      if (!response.ok) {
-        throw new Error("Failed to submit form");
-      }
-
-      setIsSuccess(true);
-      e.currentTarget.reset();
-      toast({
-        title: "Success",
-        description: "Thank you for reaching out! We'll get back to you soon.",
-      });
-
-      // Reset success state after 5 seconds
-      setTimeout(() => setIsSuccess(false), 5000);
-    } catch (error) {
-      console.error("[v0] Contact form error:", error);
-      toast({
-        title: "Error",
-        description: "Failed to submit form. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      setState("sent");
+    } catch (err) {
+      console.error("Contact form error:", err);
+      setState("error");
     }
-  };
+  }
 
-  if (isSuccess) {
+  if (state === "sent") {
     return (
-      <Card className="glass border-accent/20 bg-accent/5 shadow-2xl relative overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-tr from-accent/10 via-transparent to-transparent pointer-events-none" />
-        <CardContent className="pt-6 h-full flex flex-col items-center justify-center min-h-[500px] text-center p-8 relative z-10">
-          <div className="h-20 w-20 bg-accent/10 rounded-full flex items-center justify-center mb-6 animate-in zoom-in duration-500">
-            <CheckCircle2 className="h-10 w-10 text-accent" />
-          </div>
-          <h3 className="text-2xl font-bold text-foreground mb-3">
-            Message Sent!
-          </h3>
-          <p className="text-muted-foreground mb-8 max-w-xs text-balance">
-            Thanks for starting the conversation. Our team is reviewing your
-            details and will reply as soon as we can.
-          </p>
-          <Button
-            variant="outline"
-            onClick={() => setIsSuccess(false)}
-            className="group"
-          >
-            Send Another Message
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="contact-form contact-form--sent" role="status">
+        <CheckCircle2 className="contact-form__tick" aria-hidden="true" />
+        <h2 ref={sentRef} tabIndex={-1} className="contact-form__title">
+          {copy.sentTitle}
+        </h2>
+        <p className="contact-form__lede">{copy.sentBody}</p>
+        <Button variant="outline" size="lg" onClick={() => setState("idle")}>
+          {copy.again}
+        </Button>
+      </div>
     );
   }
 
+  const sending = state === "sending";
+  const opt = <span className="contact-form__opt">({copy.optional})</span>;
+
   return (
-    <Card className="glass border-white/10 dark:border-white/5 shadow-2xl backdrop-blur-xl relative overflow-hidden">
-      {/* Subtle top sheen */}
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent" />
+    <form className="contact-form" onSubmit={handleSubmit} aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title" className="contact-form__title">
+        {copy.title}
+      </h2>
+      <p className="contact-form__lede">{copy.lede}</p>
 
-      <CardHeader className="space-y-1 pb-6">
-        <CardTitle className="text-2xl font-semibold flex items-center gap-2">
-          Send us a message
-        </CardTitle>
-        <CardDescription className="text-base">
-          Fill out the form below and we&apos;ll help you build something
-          amazing.
-        </CardDescription>
-      </CardHeader>
+      {/* Honeypot: hidden from people and assistive tech. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
 
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Honeypot field - hidden from users */}
-          <input type="hidden" name="website" />
+      <div className="contact-form__field">
+        <label htmlFor="cf-name">{copy.name}</label>
+        <input id="cf-name" name="name" required autoComplete="name" />
+      </div>
+      <div className="contact-form__field">
+        <label htmlFor="cf-email">{copy.email}</label>
+        <input id="cf-email" name="email" type="email" required autoComplete="email" inputMode="email" dir="ltr" />
+      </div>
+      <div className="contact-form__row">
+        <div className="contact-form__field">
+          <label htmlFor="cf-phone">
+            {copy.phone} {opt}
+          </label>
+          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" dir="ltr" />
+        </div>
+        <div className="contact-form__field">
+          <label htmlFor="cf-company">
+            {copy.company} {opt}
+          </label>
+          <input id="cf-company" name="company" autoComplete="organization" />
+        </div>
+      </div>
+      <div className="contact-form__field">
+        <label htmlFor="cf-service">{copy.service}</label>
+        <select id="cf-service" name="projectType" ref={serviceRef} defaultValue="">
+          <option value="">{copy.choose}</option>
+          {services.map((s) => (
+            <option key={s.slug} value={s.slug}>
+              {s.title}
+            </option>
+          ))}
+          <option value="other">{copy.other}</option>
+        </select>
+      </div>
+      <div className="contact-form__field">
+        <label htmlFor="cf-message">{copy.message}</label>
+        <textarea id="cf-message" name="message" required minLength={10} rows={5} aria-describedby="cf-message-hint" />
+        <p id="cf-message-hint" className="contact-form__hint">
+          {copy.messageHint}
+        </p>
+      </div>
 
-          {/* Name Fields */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                First Name <span className="text-accent">*</span>
-              </label>
-              <Input
-                name="firstName"
-                placeholder="John"
-                required
-                disabled={isSubmitting}
-                className="bg-background/50 border-input/50 focus:border-accent/50 focus:bg-background/80 transition-all"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                Last Name <span className="text-accent">*</span>
-              </label>
-              <Input
-                name="lastName"
-                placeholder="Doe"
-                required
-                disabled={isSubmitting}
-                className="bg-background/50 border-input/50 focus:border-accent/50 focus:bg-background/80 transition-all"
-              />
-            </div>
-          </div>
+      {state === "error" ? (
+        <p className="contact-form__error" role="alert">
+          {copy.error}
+        </p>
+      ) : null}
 
-          {/* Email & Phone */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                Email <span className="text-accent">*</span>
-              </label>
-              <Input
-                name="email"
-                type="email"
-                placeholder="john@example.com"
-                required
-                disabled={isSubmitting}
-                className="bg-background/50 border-input/50 focus:border-accent/50 focus:bg-background/80 transition-all"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                Phone
-              </label>
-              <Input
-                name="phone"
-                type="tel"
-                placeholder="+1 (555) 000-0000"
-                disabled={isSubmitting}
-                className="bg-background/50 border-input/50 focus:border-accent/50 focus:bg-background/80 transition-all"
-              />
-            </div>
-          </div>
+      <Button type="submit" size="lg" className="w-full" disabled={sending} aria-busy={sending}>
+        {sending ? (
+          <>
+            <Loader2 className="animate-spin" aria-hidden="true" />
+            {copy.submitting}
+          </>
+        ) : (
+          <>
+            {copy.submit}
+            <Send aria-hidden="true" />
+          </>
+        )}
+      </Button>
 
-          {/* Company & Project Type */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                Company
-              </label>
-              <Input
-                name="company"
-                placeholder="Your Company"
-                disabled={isSubmitting}
-                className="bg-background/50 border-input/50 focus:border-accent/50 focus:bg-background/80 transition-all"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                Project Type
-              </label>
-              <div className="relative">
-                <select
-                  ref={projectTypeRef}
-                  name="projectType"
-                  aria-label="Project Type"
-                  className="flex h-10 w-full rounded-md border border-input/50 bg-background/50 px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 focus:border-accent/50 focus:bg-background/80 transition-all appearance-none"
-                  disabled={isSubmitting}
-                >
-                  <option value="">Select project type...</option>
-                  <option value="web-development">Web Development</option>
-                  <option value="mobile-apps">Mobile Apps</option>
-                  <option value="ecommerce">E-commerce</option>
-                  <option value="digital-marketing">Digital Marketing</option>
-                  <option value="cloud-solutions">Cloud Solutions</option>
-                  <option value="cybersecurity">Cybersecurity</option>
-                  <option value="other">Other</option>
-                </select>
-                <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-muted-foreground">
-                  <svg
-                    width="10"
-                    height="6"
-                    viewBox="0 0 10 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M1 1L5 5L9 1"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Message */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-              Message <span className="text-accent">*</span>
-            </label>
-            <Textarea
-              name="message"
-              placeholder="Tell us about your project..."
-              rows={4}
-              required
-              disabled={isSubmitting}
-              className="resize-none bg-background/50 border-input/50 focus:border-accent/50 focus:bg-background/80 transition-all"
-            />
-          </div>
-
-          {/* Submit Button */}
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Sending...
-              </>
-            ) : (
-              <>
-                Send Message
-                <Send className="w-4 h-4 ml-2" />
-              </>
-            )}
-          </Button>
-
-          <p className="text-sm text-muted-foreground text-center pt-2">
-            We only use your details to reply.{" "}
-            <a
-              href={`/${locale}/privacy`}
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              Privacy policy
-            </a>
-          </p>
-        </form>
-      </CardContent>
-    </Card>
+      <p className="contact-form__hint contact-form__privacy">
+        {copy.privacy} <a href={`/${locale}/privacy`}>{copy.privacyLink}</a>
+      </p>
+    </form>
   );
 }

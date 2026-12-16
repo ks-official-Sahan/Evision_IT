@@ -232,20 +232,23 @@
   },
   "company": {
     "title": "About Evision IT",
-    "subtitle": "Building digital excellence since 2020",
-    "mission": "Mission",
-    "missionStatement": "To empower businesses globally with secure, high-performance digital solutions built on innovation and trust",
-    "vision": "Vision",
-    "visionStatement": "To be the trusted partner for digital transformation, recognized for technical excellence and customer success",
-    "values": "Our Values",
-    "value1": "Innovation",
-    "value1Desc": "Embracing emerging technologies and creative problem-solving",
-    "value2": "Excellence",
-    "value2Desc": "Delivering premium quality in every project and interaction",
-    "value3": "Trust",
-    "value3Desc": "Building long-term relationships through transparency and integrity",
-    "team": "Our Team",
-    "teamDesc": "Expert developers, designers, and strategists dedicated to your success"
+    "headline": "A Sri Lankan IT company, working since 2020",
+    "subtitle": "Evision IT (PVT) Ltd. builds websites and apps and looks after the IT behind them, for businesses in Sri Lanka and, remotely, abroad.",
+    "factsTitle": "The short version",
+    "facts": [
+      "Registered as Evision IT (PVT) Ltd.",
+      "Based in Nugegoda, Sri Lanka",
+      "Working since 2020",
+      "Clients in Sri Lanka and abroad, served remotely"
+    ],
+    "doTitle": "What we do",
+    "doBody": "Two kinds of work. Most clients start with one and later add the other.",
+    "workTitle": "See how we work",
+    "workBody": "No sales deck. Read how a project runs, or look at our public code.",
+    "howLink": "How a project runs",
+    "howLinkBody": "Steps, what you get at each one, and what we need from you.",
+    "codeLink": "Our public code",
+    "codeLinkBody": "Repositories we maintain in the open on GitHub."
   },
   "contact": {
     "title": "Get in Touch",
@@ -272,7 +275,18 @@
       "submit": "Send Message",
       "submitting": "Sending...",
       "success": "Thank you! We'll be in touch soon.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "title": "Send us a message",
+      "lede": "Tell us what you need. We reply by email.",
+      "optional": "optional",
+      "choose": "Not sure yet",
+      "other": "Something else",
+      "messageHint": "What you want to build or fix, and any deadline.",
+      "privacy": "We only use your details to reply.",
+      "privacyLink": "Privacy policy",
+      "sentTitle": "Message sent",
+      "sentBody": "Thanks. We'll reply to the email address you gave us.",
+      "again": "Send another message"
     }
   },
   "pricing": {
@@ -308,7 +322,8 @@
     "dataUse": "How We Use Your Data",
     "dataProtection": "Data Protection",
     "yourRights": "Your Rights",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "introTitle": "Introduction"
   },
   "terms": {
     "title": "Terms of Service",
@@ -434,7 +449,7 @@
           "body": "We plan the pages, write with you, design and build the site, and hand it over with a short training call."
         },
         {
-          "topic": "ecommerce",
+          "topic": "e-commerce",
           "label": "Sell online",
           "body": "A store with local payment options, delivery settings and stock you can manage from your phone."
         },

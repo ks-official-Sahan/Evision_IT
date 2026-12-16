@@ -1,38 +1,17 @@
-"use client";
 
-import { Section } from "@/components/ui/section";
-import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FloatingToc } from "@/components/ui/floating-toc";
-import { ReadingProgress } from "@/components/ui/reading-progress";
-import { LegalAccordion } from "@/components/ui/legal-accordion";
-import type { Locale } from "@/lib/config";
-import { motion } from "framer-motion";
-import {
-  Shield,
-  FileText,
-  Database,
-  Settings,
-  Lock,
-  UserCheck,
-  Cookie,
-  RefreshCw,
-  Mail,
-  Scale,
-  Calendar,
-} from "lucide-react";
+import { siteConfig, type Locale } from "@/lib/config";
+import { PageHead } from "@/components/layout/page-head";
 
-interface PrivacyClientProps {
+interface PrivacyContentProps {
   locale: Locale;
-  dict: any;
+  dict: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
-export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
-  const lastUpdated = "January 28, 2025";
+export default function PrivacyContent({ locale, dict }: PrivacyContentProps) {
+  const lastUpdated = "16 December 2026";
 
   const tocItems = [
-    { id: "introduction", title: dict.privacy.introduction, level: 1 },
+    { id: "introduction", title: dict.privacy.introTitle, level: 1 },
     { id: "data-collection", title: dict.privacy.dataCollection, level: 1 },
     { id: "data-use", title: dict.privacy.dataUse, level: 1 },
     { id: "data-protection", title: dict.privacy.dataProtection, level: 1 },
@@ -45,8 +24,7 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
   const sections = [
     {
       id: "introduction",
-      title: dict.privacy.introduction,
-      icon: FileText,
+      title: dict.privacy.introTitle,
       content: (
         <>
           <p>
@@ -67,16 +45,13 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "data-collection",
       title: dict.privacy.dataCollection,
-      icon: Database,
       content: (
         <>
           <p>We collect information you provide directly, such as when you:</p>
           <ul>
             <li>Contact us through our website forms or email</li>
             <li>Request a quote or consultation</li>
-            <li>Subscribe to our newsletter or updates</li>
             <li>Engage with our services or support team</li>
-            <li>Apply for employment opportunities</li>
           </ul>
           <p>
             <strong>Types of data collected include:</strong>
@@ -95,17 +70,12 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "data-use",
       title: dict.privacy.dataUse,
-      icon: Settings,
       content: (
         <>
           <p>We use your information to:</p>
           <ul>
             <li>Provide, maintain, and improve our services</li>
             <li>Respond to your inquiries and support requests</li>
-            <li>
-              Send you relevant updates, newsletters, and marketing
-              communications (with your consent)
-            </li>
             <li>Analyze website usage to enhance user experience</li>
             <li>Comply with legal obligations and protect our rights</li>
             <li>Process payments and manage our business relationship</li>
@@ -116,7 +86,6 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "data-protection",
       title: dict.privacy.dataProtection,
-      icon: Lock,
       content: (
         <>
           <p>
@@ -143,7 +112,6 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "your-rights",
       title: dict.privacy.yourRights,
-      icon: UserCheck,
       content: (
         <>
           <p>You have the following rights regarding your personal data:</p>
@@ -175,7 +143,7 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
           </ul>
           <p>
             To exercise any of these rights, please contact us at{" "}
-            <a href="mailto:privacy@evisionit.com">privacy@evisionit.com</a>.
+            <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
           </p>
         </>
       ),
@@ -183,7 +151,6 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "cookies",
       title: "Cookie Policy",
-      icon: Cookie,
       content: (
         <>
           <p>
@@ -224,7 +191,6 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "updates",
       title: "Policy Updates",
-      icon: RefreshCw,
       content: (
         <>
           <p>
@@ -249,7 +215,6 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
     {
       id: "contact",
       title: dict.privacy.contact,
-      icon: Mail,
       content: (
         <>
           <p>
@@ -259,13 +224,13 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
           <ul>
             <li>
               <strong>Email:</strong>{" "}
-              <a href="mailto:privacy@evisionit.com">privacy@evisionit.com</a>
+              <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
             </li>
             <li>
               <strong>Address:</strong> Evision IT, Nugegoda, Sri Lanka
             </li>
             <li>
-              <strong>Phone:</strong> +94 76 355 4795
+              <strong>Phone:</strong> <span dir="ltr">{siteConfig.contact.phoneDisplay}</span>
             </li>
           </ul>
           <p>
@@ -279,79 +244,40 @@ export default function PrivacyClient({ locale, dict }: PrivacyClientProps) {
 
   return (
     <>
-      {/* Reading Progress */}
-      <ReadingProgress color="accent" />
+      <PageHead
+        id="privacy-title"
+        locale={locale}
+        crumbs={[{ label: dict.privacy.title, href: `/${locale}/privacy` }]}
+        title={dict.privacy.title}
+        lede="This policy describes how Evision IT collects, uses, and protects your personal information."
+      >
+        <p className="post-meta">
+          {dict.privacy.lastUpdated}: {lastUpdated}
+        </p>
+      </PageHead>
 
-      {/* Floating TOC */}
-      <FloatingToc items={tocItems} title="Privacy Policy" />
-
-      {/* Sr-only SEO content */}
-
-      {/* Hero Section */}
-      <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">
-        {/* Background */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-accent/10 via-background to-background" />
-        <div className="absolute top-20 right-0 -mr-32 w-64 h-64 bg-accent/15 rounded-full blur-3xl opacity-40" />
-
-        <Container size="sm">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Breadcrumbs
-              items={[
-                { label: dict.privacy.title, href: `/${locale}/privacy` },
-              ]}
-              className="mb-8"
-            />
-
-            <div className="flex flex-col items-start gap-4">
-              <Badge
-                variant="outline"
-                className="px-4 py-2 border-accent/30 bg-accent/5 text-accent"
-              >
-                <Shield className="w-4 h-4 mr-2" />
-                Legal Document
-              </Badge>
-
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                {dict.privacy.title}
-              </h1>
-
-              <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  {dict.privacy.lastUpdated}: {lastUpdated}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Scale className="h-4 w-4" />
-                  GDPR Compliant
-                </span>
-              </div>
-
-              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mt-4">
-                This policy describes how Evision IT collects, uses, and
-                protects your personal information. Your privacy is important to
-                us.
-              </p>
-            </div>
-          </motion.div>
-        </Container>
-      </Section>
-
-      {/* Content Section with Accordion */}
-      <Section className="xl:pl-72">
-        <Container size="sm">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <LegalAccordion items={sections} defaultOpen={["introduction"]} />
-          </motion.div>
-        </Container>
-      </Section>
+      <section className="estate-section" aria-label={dict.privacy.title}>
+        <div className="estate-wrap article-layout">
+          <article className="article-body" lang="en" dir="ltr">
+            {sections.map((s) => (
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+                <h2 id={`${s.id}-h`}>{s.title}</h2>
+                {s.content}
+              </section>
+            ))}
+          </article>
+          <nav className="toc" aria-label="On this page">
+            <p className="toc__title">On this page</p>
+            <ol>
+              {tocItems.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`}>{t.title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </section>
     </>
   );
 }

@@ -1,36 +1,14 @@
-"use client";
 
-import { Section } from "@/components/ui/section";
-import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FloatingToc } from "@/components/ui/floating-toc";
-import { ReadingProgress } from "@/components/ui/reading-progress";
-import { LegalAccordion } from "@/components/ui/legal-accordion";
-import type { Locale } from "@/lib/config";
-import { motion } from "framer-motion";
-import {
-  FileCheck,
-  CheckSquare,
-  Copyright,
-  ShieldAlert,
-  RefreshCw,
-  Ban,
-  Globe,
-  Gavel,
-  Mail,
-  Calendar,
-  Scale,
-  AlertTriangle,
-} from "lucide-react";
+import { siteConfig, type Locale } from "@/lib/config";
+import { PageHead } from "@/components/layout/page-head";
 
-interface TermsClientProps {
+interface TermsContentProps {
   locale: Locale;
-  dict: any;
+  dict: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
-export default function TermsClient({ locale, dict }: TermsClientProps) {
-  const lastUpdated = "January 28, 2025";
+export default function TermsContent({ locale, dict }: TermsContentProps) {
+  const lastUpdated = "16 December 2026";
 
   const tocItems = [
     { id: "acceptance", title: dict.terms.acceptance, level: 1 },
@@ -51,7 +29,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "acceptance",
       title: dict.terms.acceptance,
-      icon: CheckSquare,
       content: (
         <>
           <p>
@@ -71,7 +48,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "acceptable-use",
       title: dict.terms.acceptanceUse,
-      icon: FileCheck,
       content: (
         <>
           <p>
@@ -99,7 +75,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "intellectual-property",
       title: dict.terms.intellectualProperty,
-      icon: Copyright,
       content: (
         <>
           <p>
@@ -137,7 +112,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "limitation",
       title: dict.terms.limitation,
-      icon: ShieldAlert,
       content: (
         <>
           <p>
@@ -172,7 +146,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "prohibited-activities",
       title: "Prohibited Activities",
-      icon: Ban,
       content: (
         <>
           <p>
@@ -207,7 +180,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "governing-law",
       title: "Governing Law",
-      icon: Gavel,
       content: (
         <>
           <p>
@@ -233,7 +205,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "changes",
       title: dict.terms.changes,
-      icon: RefreshCw,
       content: (
         <>
           <p>
@@ -266,7 +237,6 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
     {
       id: "contact",
       title: dict.terms.contact,
-      icon: Mail,
       content: (
         <>
           <p>
@@ -276,13 +246,13 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
           <ul>
             <li>
               <strong>Email:</strong>{" "}
-              <a href="mailto:legal@evisionit.com">legal@evisionit.com</a>
+              <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
             </li>
             <li>
               <strong>Address:</strong> Evision IT, Nugegoda, Sri Lanka
             </li>
             <li>
-              <strong>Phone:</strong> +94 76 355 4795
+              <strong>Phone:</strong> <span dir="ltr">{siteConfig.contact.phoneDisplay}</span>
             </li>
           </ul>
           <p>
@@ -296,79 +266,40 @@ export default function TermsClient({ locale, dict }: TermsClientProps) {
 
   return (
     <>
-      {/* Reading Progress */}
-      <ReadingProgress color="primary" />
+      <PageHead
+        id="terms-title"
+        locale={locale}
+        crumbs={[{ label: dict.terms.title, href: `/${locale}/terms` }]}
+        title={dict.terms.title}
+        lede="Please read these terms before using our website or services. By using them, you agree to these terms."
+      >
+        <p className="post-meta">
+          {dict.terms.lastUpdated}: {lastUpdated}
+        </p>
+      </PageHead>
 
-      {/* Floating TOC */}
-      <FloatingToc items={tocItems} title="Terms of Service" />
-
-      {/* Sr-only SEO content */}
-
-      {/* Hero Section */}
-      <Section padding="lg" className="relative overflow-hidden pt-24 md:pt-32">
-        {/* Background */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
-        <div className="absolute top-20 left-0 -ml-32 w-64 h-64 bg-primary/15 rounded-full blur-3xl opacity-40" />
-
-        <Container size="sm">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Breadcrumbs
-              items={[{ label: dict.terms.title, href: `/${locale}/terms` }]}
-              className="mb-8"
-            />
-
-            <div className="flex flex-col items-start gap-4">
-              <Badge
-                variant="outline"
-                className="px-4 py-2 border-primary/30 bg-primary/5 text-primary"
-              >
-                <Scale className="w-4 h-4 mr-2" />
-                Legal Document
-              </Badge>
-
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                {dict.terms.title}
-              </h1>
-
-              <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  {dict.terms.lastUpdated}: {lastUpdated}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Globe className="h-4 w-4" />
-                  Sri Lanka Jurisdiction
-                </span>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 mt-4 rounded-lg bg-amber-500/10 border border-amber-500/30">
-                <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                <p className="text-sm text-muted-foreground">
-                  Please read these terms carefully before using our services.
-                  By using our website, you agree to be bound by these terms.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </Container>
-      </Section>
-
-      {/* Content Section with Accordion */}
-      <Section className="xl:pl-72">
-        <Container size="sm">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <LegalAccordion items={sections} defaultOpen={["acceptance"]} />
-          </motion.div>
-        </Container>
-      </Section>
+      <section className="estate-section" aria-label={dict.terms.title}>
+        <div className="estate-wrap article-layout">
+          <article className="article-body" lang="en" dir="ltr">
+            {sections.map((s) => (
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+                <h2 id={`${s.id}-h`}>{s.title}</h2>
+                {s.content}
+              </section>
+            ))}
+          </article>
+          <nav className="toc" aria-label="On this page">
+            <p className="toc__title">On this page</p>
+            <ol>
+              {tocItems.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`}>{t.title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </section>
     </>
   );
 }

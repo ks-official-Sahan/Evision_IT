@@ -1107,9 +1107,13 @@
     opacity 220ms var(--ease-out),
     transform 260ms var(--ease-out);
 }
+/* Only the toggle and the open actions take taps; the dock's own box and
+   its closed list are invisible and must not cover the page under them. */
 .dock[data-shown] {
   opacity: 1;
   transform: none;
+}
+.dock[data-shown] .dock__toggle {
   pointer-events: auto;
 }
 .dock__list {
@@ -1133,8 +1137,10 @@
 .dock[data-open] .dock__list li {
   opacity: 1;
   transform: none;
-  pointer-events: auto;
   transition-delay: calc(var(--i) * 28ms);
+}
+.dock[data-shown][data-open] .dock__list li {
+  pointer-events: auto;
 }
 .dock__action {
   display: flex;

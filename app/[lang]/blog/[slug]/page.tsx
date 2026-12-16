@@ -1,30 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { type Locale, siteConfig } from "@/lib/config";
 import { getValidLocale } from "@/lib/i18n/get-dict";
-import { Section } from "@/components/ui/section";
-import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
-import { HeroArticle } from "@/components/ui/hero-article";
-import { AuthorCard } from "@/components/ui/author-card";
-import { GlassCardArticle } from "@/components/ui/glass-card-article";
 import { articleSchema, breadcrumbSchema } from "@/lib/json-ld";
 import { blogPosts, getRelatedBlogPosts } from "@/lib/data";
-import {
-  Calendar,
-  Clock,
-  Share2,
-  ArrowLeft,
-  Twitter,
-  Linkedin,
-  Link2,
-} from "lucide-react";
-import { ReadingProgress } from "./reading-progress";
-import { Markdown } from "@/lib/markdown";
+import { ArrowRight } from "lucide-react";
+import { Markdown, headings } from "@/lib/markdown";
+import { getDictionary } from "@/lib/i18n/get-dict";
+import { PageHead } from "@/components/layout/page-head";
+import { CloseSection } from "@/components/home/home-sections";
+import type { HomeCopy } from "@/lib/i18n/home-copy";
 
 interface BlogPageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -117,279 +104,96 @@ export default async function BlogPage({ params }: BlogPageProps) {
     notFound();
   }
 
+  const dict = await getDictionary(locale);
+  const blogDict = dict?.blog || {};
   const relatedPosts = getRelatedBlogPosts(slug, 3);
-  const readingTime = Math.ceil(post.content.split(/\s+/).length / 200);
-
-  const breadcrumbItems = [
-    { name: "Home", url: `${siteConfig.url}/${locale}` },
-    { name: "Blog", url: `${siteConfig.url}/${locale}/blog` },
-    { name: post.title, url: `${siteConfig.url}/${locale}/blog/${slug}` },
-  ];
-
-  const shareUrl = `${siteConfig.url}/${locale}/blog/${post.slug}`;
-  const shareText = encodeURIComponent(post.title);
+  const toc = headings(post.content);
+  const published = new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(
+    new Date(post.publishedAt),
+  );
 
   return (
     <>
-      {/* Reading Progress Bar */}
-      <ReadingProgress />
-
-      {/* JSON-LD Markup */}
       <JsonLd data={articleSchema(post, locale)} />
-      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
-
-      {/* Hero Section */}
-      <HeroArticle
-        type="blog"
-        breadcrumbs={[
-          { label: "Home", href: `/${locale}` },
-          { label: "Blog", href: `/${locale}/blog` },
-          { label: post.title },
-        ]}
-        category={post.category}
-        title={post.title}
-        excerpt={post.excerpt}
-        image={post.image}
-        imageAlt={post.title}
-        metadata={{
-          date: post.publishedAt,
-          readTime: readingTime,
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: `${siteConfig.url}/${locale}` },
+          { name: "Blog", url: `${siteConfig.url}/${locale}/blog` },
+          { name: post.title, url: `${siteConfig.url}/en/blog/${slug}` },
+        ])}
       />
 
-      {/* Main Content Area */}
-      <div>
-        <Section className="py-12 md:py-16">
-          <Container size="sm">
-            <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
-              {/* Main Content */}
-              <article className="min-w-0">
-                <div className="prose prose-lg dark:prose-invert max-w-none">
-                  {/* Tags */}
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="not-prose flex flex-wrap gap-2 mb-8">
-                      {post.tags.map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="outline"
-                          className="text-xs px-3 py-1"
-                        >
-                          #{tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
+      <div lang="en" dir="ltr">
+        <PageHead
+          id="post-title"
+          locale={locale}
+          crumbs={[
+            { label: blogDict.title || "Blog", href: `/${locale}/blog` },
+            { label: post.title, href: `/${locale}/blog/${slug}` },
+          ]}
+          title={post.title}
+          lede={post.excerpt}
+        >
+          <p className="post-meta">
+            {post.category} · {post.author.name} ·{" "}
+            <time dateTime={post.publishedAt}>{published}</time> ·{" "}
+            {post.readingTime} min read
+          </p>
+        </PageHead>
 
-                  <div className="article-body">
-                    <Markdown source={post.content} />
-                  </div>
+        <section className="estate-section" aria-label="Article">
+          <div className="estate-wrap article-layout">
+            <article className="article-body">
+              <Markdown source={post.content} />
+              <p className="article-end">
+                Written by the {post.author.name} team in Nugegoda, Sri Lanka.
+                Questions about your own setup?{" "}
+                <Link href={`/${locale}/contact`}>Ask us directly</Link>.
+              </p>
+            </article>
+            {toc.length > 2 ? (
+              <nav className="toc" aria-label="On this page">
+                <p className="toc__title">On this page</p>
+                <ol>
+                  {toc.map((h) => (
+                    <li key={h.id}>
+                      <a href={`#${h.id}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+          </div>
+        </section>
 
-                  {/* Author Box */}
-                  <div className="not-prose mt-12 pt-8 border-t border-border">
-                    <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">
-                      About the Author
-                    </h3>
-                    <div className="flex items-start gap-4 p-6 rounded-xl bg-card/80 backdrop-blur-sm border border-border/50">
-                      <div className="relative w-16 h-16 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-accent/30 ring-offset-2 ring-offset-background">
-                        {post.author.avatar ? (
-                          <Image
-                            src={post.author.avatar}
-                            alt={post.author.name}
-                            fill
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-accent/20 flex items-center justify-center text-accent font-bold text-xl">
-                            {post.author.name
-                              .split(" ")
-                              .map((n) => n[0])
-                              .join("")}
-                          </div>
-                        )}
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-foreground text-lg">
-                          {post.author.name}
-                        </h4>
-                        <p className="text-sm text-muted-foreground mb-2">
-                          {post.author.role}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          Practical guides for small businesses, written by the
-                          team that builds and runs websites, apps and IT
-                          systems at Evision IT.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              {/* Sidebar */}
-              <aside className="hidden lg:block">
-                <div className="sticky top-24 space-y-6">
-                  {/* Share Widget */}
-                  <div className="p-5 rounded-xl bg-card/80 backdrop-blur-sm border border-border/50">
-                    <h3 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-                      <Share2 className="h-4 w-4 text-accent" />
-                      Share Article
-                    </h3>
-                    <div className="flex gap-2">
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        asChild
-                        className="hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2]"
-                      >
-                        <a
-                          href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Share on Twitter"
-                        >
-                          <Twitter className="h-4 w-4" />
-                        </a>
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        asChild
-                        className="hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]"
-                      >
-                        <a
-                          href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Share on LinkedIn"
-                        >
-                          <Linkedin className="h-4 w-4" />
-                        </a>
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="hover:bg-accent hover:text-accent-foreground"
-                        aria-label="Copy link"
-                      >
-                        <Link2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Article Info */}
-                  <div className="p-5 rounded-xl bg-card/80 backdrop-blur-sm border border-border/50 space-y-4">
-                    <div className="flex items-center gap-3 text-sm">
-                      <Calendar className="h-4 w-4 text-accent" />
-                      <span className="text-muted-foreground">Published</span>
-                      <time
-                        dateTime={post.publishedAt}
-                        className="ml-auto font-medium text-foreground"
-                      >
-                        {new Date(post.publishedAt).toLocaleDateString(
-                          "en-US",
-                          {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          },
-                        )}
-                      </time>
-                    </div>
-                    <div className="flex items-center gap-3 text-sm">
-                      <Clock className="h-4 w-4 text-accent" />
-                      <span className="text-muted-foreground">Read time</span>
-                      <span className="ml-auto font-medium text-foreground">
-                        {readingTime} min
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </aside>
+        {relatedPosts.length > 0 ? (
+          <section
+            className="estate-section estate-section--field"
+            aria-labelledby="related-title"
+          >
+            <div className="estate-wrap">
+              <div className="estate-head">
+                <h2 id="related-title">
+                  {blogDict.relatedPosts || "Related articles"}
+                </h2>
+              </div>
+              <div className="rows">
+                {relatedPosts.map((r) => (
+                  <Link key={r.slug} href={`/${locale}/blog/${r.slug}`} className="row">
+                    <h3 className="row__name">{r.title}</h3>
+                    <p className="row__body">{r.excerpt}</p>
+                    <span className="row__go" aria-hidden="true">
+                      <ArrowRight size={18} />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
-          </Container>
-        </Section>
+          </section>
+        ) : null}
       </div>
 
-      {/* Related Articles - Additional reading suggestions */}
-      {relatedPosts.length > 0 && (
-        <Section
-          className="py-12 md:py-16 bg-muted/30"
-          aria-labelledby="related-articles-heading"
-        >
-          <Container>
-            <h2
-              id="related-articles-heading"
-              className="text-2xl md:text-3xl font-bold text-foreground mb-8"
-            >
-              Related Articles
-            </h2>
-            <div className="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((relatedPost) => {
-                const relatedReadTime = Math.ceil(
-                  relatedPost.content.split(/\s+/).length / 200,
-                );
-                return (
-                  <GlassCardArticle
-                    key={relatedPost.slug}
-                    href={`/${locale}/blog/${relatedPost.slug}`}
-                    image={relatedPost.image}
-                    imageAlt={relatedPost.title}
-                    category={relatedPost.category}
-                    title={relatedPost.title}
-                    excerpt={relatedPost.excerpt}
-                    metadata={{
-                      date: relatedPost.publishedAt,
-                      readTime: relatedReadTime,
-                    }}
-                  />
-                );
-              })}
-            </div>
-          </Container>
-        </Section>
-      )}
-
-      {/* Back to Blog */}
-      <Section className="py-8 md:py-12">
-        <Container className="text-center">
-          <Link href={`/${locale}/blog`}>
-            <Button variant="outline" size="lg" className="group">
-              <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-              Back to Blog
-            </Button>
-          </Link>
-        </Container>
-      </Section>
-
-      {/* Newsletter CTA - Lead Generation */}
-      <Section
-        className="py-16 md:py-24 bg-linear-to-br from-accent/10 via-background to-background"
-        aria-labelledby="newsletter-heading"
-      >
-        <Container className="text-center">
-          <h2
-            id="newsletter-heading"
-            className="text-2xl md:text-3xl font-bold mb-4"
-          >
-            Stay Updated
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Subscribe to our newsletter for the latest insights, tips, and
-            industry news delivered to your inbox.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-lg bg-card border border-border focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-              aria-label="Email address"
-            />
-            <Button size="lg">
-              Subscribe
-            </Button>
-          </div>
-        </Container>
-      </Section>
+      <CloseSection copy={dict.home as HomeCopy} locale={locale} />
     </>
   );
 }

@@ -56,7 +56,7 @@ export const services: Service[] = [
       {
         question: "How long does a website project take?",
         answer:
-          "Standard websites: 4-8 weeks. Complex web apps: 3-6 months. Timeline depends on scope and features.",
+          "It depends on the pages, features and integrations. You get a timeline with the written quote, before any work starts.",
       },
       {
         question: "What technologies do you use?",
@@ -301,8 +301,8 @@ export const services: Service[] = [
     title: "Network Infrastructure",
     shortTitle: "Networks",
     description:
-      "Enterprise networking solutions including design, implementation, and ongoing management for reliable connectivity.",
-    excerpt: "Enterprise networking design, implementation, and management.",
+      "Office and business networks: design, set-up and ongoing management for reliable connectivity.",
+    excerpt: "Business network design, set-up and management.",
     icon: "Network",
     category: "infrastructure",
     features: [

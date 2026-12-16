@@ -1,16 +1,14 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { type Locale, siteConfig, SUPPORTED_LOCALES } from "@/lib/config";
 import { getValidLocale, getDictionary } from "@/lib/i18n/get-dict";
-import { Section } from "@/components/ui/section";
-import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { collectionPageSchema, breadcrumbSchema } from "@/lib/json-ld";
-import { blogPosts, getFeaturedBlogPosts } from "@/lib/data";
-import { BlogClientContent } from "./client-content";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { blogPosts } from "@/lib/data";
+import { PageHead } from "@/components/layout/page-head";
+import { CloseSection } from "@/components/home/home-sections";
+import type { HomeCopy } from "@/lib/i18n/home-copy";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -50,7 +48,7 @@ export async function generateMetadata({
       siteName: siteConfig.name,
       images: [
         {
-          url: `${siteConfig.url}/images/og/blog.jpg`,
+          url: `${siteConfig.url}/og-image.png`,
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} Blog`,
@@ -82,126 +80,74 @@ export async function generateMetadata({
   };
 }
 
-function BlogSkeleton() {
-  return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {[...Array(6)].map((_, i) => (
-        <div
-          key={i}
-          className="rounded-2xl overflow-hidden bg-card/50 border border-border/30"
-        >
-          <Skeleton className="h-48 w-full" />
-          <div className="p-5 space-y-3">
-            <Skeleton className="h-5 w-20" />
-            <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-3 w-1/2" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default async function BlogPage({ params }: PageProps) {
   const { lang } = await params;
   const locale = getValidLocale(lang) as Locale;
   const dict = await getDictionary(locale);
   const blogDict = dict?.blog || {};
-
-  // Get featured posts for spotlight
-  const strip = (p: (typeof blogPosts)[number]) => ({ ...p, content: "" });
-  const featuredPosts = getFeaturedBlogPosts(3).map(strip);
-
-  // Prepare collection page schema
-  const collectionItems = blogPosts.map((post) => ({
-    name: post.title,
-    url: `${siteConfig.url}/${locale}/blog/${post.slug}`,
-  }));
-
-  const breadcrumbItems = [
-    { name: "Home", url: `${siteConfig.url}/${locale}` },
-    { name: "Blog", url: `${siteConfig.url}/${locale}/blog` },
-  ];
+  const title = blogDict.headline || blogDict.title || "Blog";
+  const posts = [...blogPosts].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
 
   return (
     <>
-      {/* Structured Data */}
       <JsonLd
         data={collectionPageSchema(
           blogDict.title || "Blog",
-          blogDict.subheadline ||
-            "Latest insights on digital transformation and IT strategy",
-          collectionItems,
+          blogDict.subheadline || "Plain guides on websites, cloud and security",
+          posts.map((post) => ({
+            name: post.title,
+            url: `${siteConfig.url}/en/blog/${post.slug}`,
+          })),
           locale,
         )}
       />
-      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", url: `${siteConfig.url}/${locale}` },
+          { name: "Blog", url: `${siteConfig.url}/${locale}/blog` },
+        ])}
+      />
 
-      {/* Hero Section */}
-      <Section
-        padding="lg"
-        className="relative overflow-hidden bg-linear-to-b from-muted/50 via-muted/30 to-background"
-        aria-labelledby="blog-hero-heading"
-      >
-        {/* Decorative elements */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-30"
-          aria-hidden="true"
-        >
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/3 left-1/5 w-56 h-56 bg-primary/10 rounded-full blur-2xl" />
+      <PageHead
+        id="blog-title"
+        locale={locale}
+        crumbs={[{ label: blogDict.title || "Blog", href: `/${locale}/blog` }]}
+        title={title}
+        lede={blogDict.subheadline}
+      />
+
+      <section className="estate-section" aria-labelledby="blog-title">
+        <div className="estate-wrap">
+          <div className="rows">
+            {posts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/${locale}/blog/${post.slug}`}
+                className="row"
+                lang="en"
+              >
+                <h2 className="row__name">{post.title}</h2>
+                <p className="row__body">{post.excerpt}</p>
+                <p className="row__meta">
+                  {post.category} ·{" "}
+                  <time dateTime={post.publishedAt}>
+                    {date.format(new Date(post.publishedAt))}
+                  </time>{" "}
+                  · {post.readingTime} {blogDict.readingTime || "min read"}
+                </p>
+                <span className="row__go" aria-hidden="true">
+                  <ArrowRight size={18} />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <Container size="sm" className="relative z-10">
-          <Breadcrumbs
-            items={[
-              { label: blogDict.title || "Blog", href: `/${locale}/blog` },
-            ]}
-            locale={locale}
-          />
-
-          <header className="mt-8 text-center">
-            <Badge
-              variant="secondary"
-              className="mb-6 bg-accent/20 text-accent border-accent/30"
-            >
-              {blogDict.badge || "Insights & Resources"}
-            </Badge>
-            <h1
-              id="blog-hero-heading"
-              className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl text-balance mb-4"
-            >
-              {blogDict.headline || "Latest Insights & Tips"}
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
-              {blogDict.subheadline ||
-                "Stay updated with our latest articles on digital transformation, IT strategy, and industry trends."}
-            </p>
-
-          </header>
-        </Container>
-      </Section>
-
-      {/* Main Content - Client-side search, filters, and grid */}
-      <div>
-        <Suspense
-          fallback={
-            <Section>
-              <Container>
-                <BlogSkeleton />
-              </Container>
-            </Section>
-          }
-        >
-          <BlogClientContent
-            locale={locale}
-            dict={dict}
-            featuredPosts={featuredPosts}
-            posts={blogPosts.map(strip)}
-          />
-        </Suspense>
-      </div>
+      <CloseSection copy={dict.home as HomeCopy} locale={locale} />
     </>
   );
 }

@@ -524,5 +524,13 @@
     "ctaTitle": "Start with a free call",
     "ctaBody": "Tell us what you need. We reply with questions, not a sales pitch.",
     "ctaButton": "Book a free call"
+  },
+  "servicesPage": {
+    "headline": "Websites, apps and the IT that keeps them running",
+    "lede": "Nine services in two groups. Pick the one closest to your problem; if you are not sure, tell us what is wrong and we will point you to the right one.",
+    "build": "Build",
+    "buildBody": "Websites, apps, online stores and the marketing that brings people to them.",
+    "run": "Run & protect",
+    "runBody": "Cloud, networks, security and day-to-day IT support for the systems you already rely on."
   }
 }

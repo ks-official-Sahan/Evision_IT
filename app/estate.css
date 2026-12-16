@@ -988,7 +988,7 @@ body:has(.page-shell[dir="rtl"][data-menu="open"])::before {
 }
 @media (min-width: 1024px) {
   .climb {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
     gap: 2rem;
   }
   .climb::before,
@@ -1642,4 +1642,26 @@ body:has(.page-shell[dir="rtl"][data-menu="open"])::before {
   padding-block-start: 2rem;
   border-block-start: 1px solid var(--hairline);
   color: var(--muted-foreground);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  padding-inline: 0.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover { text-decoration-thickness: 3px; }
+}
+.text-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

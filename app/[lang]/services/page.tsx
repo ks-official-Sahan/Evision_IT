@@ -19,13 +19,13 @@ export async function generateMetadata({
   const locale = getValidLocale(lang) as Locale;
 
   return {
-    title: "Services",
+    title: "IT services: websites, apps, cloud and security",
     description:
-      "Explore our full range of IT services including web development, mobile apps, e-commerce, digital marketing, cloud solutions, and cybersecurity.",
+      "Websites, mobile apps, online stores, cloud, networks and security from Evision IT, a Sri Lankan IT company in Nugegoda. Nine services, grouped into build and run.",
     openGraph: {
       title: `Services | ${siteConfig.name}`,
       description:
-        "Explore our full range of IT services including web development, mobile apps, e-commerce, digital marketing, cloud solutions, and cybersecurity.",
+        "Websites, mobile apps, online stores, cloud, networks and security from Evision IT, a Sri Lankan IT company in Nugegoda. Nine services, grouped into build and run.",
       url: `${siteConfig.url}/${locale}/services`,
       siteName: siteConfig.name,
     },

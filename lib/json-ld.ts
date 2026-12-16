@@ -158,7 +158,6 @@ export function localBusinessSchema() {
     url: siteConfig.url,
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
-    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Evision IT, Mirihana",

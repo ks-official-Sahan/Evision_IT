@@ -55,7 +55,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: locale === "ar" ? "ar_AE" : `${locale}_${locale.toUpperCase()}`,
-      url: siteConfig.url,
+      url: `${siteConfig.url}/${locale}`,
       siteName: siteConfig.name,
       title: `${siteConfig.name} — ${siteConfig.tagline}`,
       description: siteConfig.description,
